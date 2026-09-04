@@ -1,22 +1,26 @@
 # Friform Website
 
-The official website for Friform, a tech studio based in NYC. This website showcases our work, philosophy, and services.
+The official website for Friform, a tech studio based in New York. Three pages — home, work, and contact — showcasing the studio's philosophy and selected projects.
 
 ## Technology Stack
 
-- **Framework**: SvelteKit
+- **Framework**: SvelteKit (Svelte 5) with `adapter-static`, built as a fully static site
 - **Styling**: Tailwind CSS v3
 - **Language**: TypeScript
+- **Contact form**: EmailJS + reCAPTCHA v2 (see `CONTACT_FORM_SETUP.md`)
+- **Deployment**: GitHub Actions → GitHub Pages, served from a custom domain via `static/CNAME`
 
 ## Design Philosophy
 
-The website follows a minimalist design approach inspired by clean, modern aesthetics. Key features include:
+A minimalist, monochrome design system:
 
-- Centered logo with a playful animation on hover
-- Split navigation with a fixed header
-- Primary color: pastel yellow (#ffe774)
-- Focus on whitespace and typography
-- Responsive design for all device sizes
+- Palette is `dark` (#222222), `light` (#FFFFFF), and `gray` (#F0F0F0) — see `tailwind.config.js`
+- Inter, self-hosted, as the sole typeface
+- A Stool 60-inspired wordmark/logo, anchored to the header's right edge at every breakpoint, with a collapsing text lockup on scroll
+- A full-page mobile menu (not a dropdown), with focus trapping and scroll locking
+- Header hides on scroll-down and reveals on scroll-up
+- Home hero runs an interactive WebGL fluid simulation (`static/scripts/fluid-simulation.js`)
+- Deliberate attention to accessibility: text contrast is checked against WCAG's 4.5:1 minimum wherever opacity is used for hierarchy
 
 ## Development
 
@@ -31,13 +35,31 @@ npm run dev
 
 # Build for production
 npm run build
+
+# Preview the production build
+npm run preview
 ```
+
+The contact form needs EmailJS/reCAPTCHA environment variables to send mail locally — see `CONTACT_FORM_SETUP.md`. Without them the form still renders but submissions will fail.
+
+### Other scripts
+
+- `npm run check` — type-check with svelte-check
+- `npm run lint` — Prettier + ESLint
+- `npm run format` — Prettier write
 
 ## Structure
 
-- `/src/routes/` - Contains all pages and layouts
-- `/static/images/` - Image assets including the logo
-- `/src/app.css` - Global CSS styles
+- `/src/routes/` — pages: `/` (home), `/work`, `/contact` (contact form lives here, with `+page.server.js` handling the form action)
+- `/src/app.css` — global styles
+- `/static/images/` — image assets, including `optimized/mobile` and `optimized/desktop` variants served via `<picture>`
+- `/static/scripts/fluid-simulation.js` — the homepage hero's WebGL fluid shader
+- `/static/fonts/` — self-hosted Inter
+- `/.github/workflows/` — GitHub Pages deploy workflow
+
+## Deployment
+
+Pushes to `main` trigger a GitHub Actions workflow that builds the site (with the EmailJS/reCAPTCHA keys injected from repo secrets) and deploys the static output to GitHub Pages, served from the domain in `static/CNAME`.
 
 ## Version Strategy
 
@@ -73,8 +95,3 @@ MAJOR.MINOR.PATCH (X.Y.Z)
 - 1.0.1: Bug fixes and minor improvements
 - 1.0.0-alpha: Pre-release alpha version
 - 1.0.0-beta.2: Second beta pre-release
-
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
