@@ -24,11 +24,22 @@ for image in static/images/raw/*.png static/images/raw/*.jpg static/images/raw/*
     base_name=$(basename "$base_name" .jpg)
     base_name=$(basename "$base_name" .JPG)
     
-    # Desktop version - 880px width (2x the display size for retina)
-    optimize_image "$image" "static/images/optimized/desktop/${base_name}.webp" 95 880
-    
-    # Mobile version - 750px width (2x the display size for retina)
-    optimize_image "$image" "static/images/optimized/mobile/${base_name}-mobile.webp" 90 750
+    # Project photos show at up to 608px on desktop and 375px on a phone, so these are
+    # 2x for sharp screens. The skyline fills the whole window and needs far more.
+    desktop_width=1280
+    mobile_width=750
+    if [ "$base_name" = "nyc" ]; then
+        desktop_width=2560
+        mobile_width=1280
+    fi
+
+    # Never enlarge a photo past its original width
+    original_width=$(identify -format '%w' "$image")
+    [ "$original_width" -lt "$desktop_width" ] && desktop_width=$original_width
+    [ "$original_width" -lt "$mobile_width" ] && mobile_width=$original_width
+
+    optimize_image "$image" "static/images/optimized/desktop/${base_name}.webp" 82 $desktop_width
+    optimize_image "$image" "static/images/optimized/mobile/${base_name}-mobile.webp" 82 $mobile_width
 
     echo "Processed: $base_name"
 done

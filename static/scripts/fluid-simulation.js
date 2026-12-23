@@ -1032,9 +1032,56 @@ multipleSplats(parseInt(Math.random() * 20) + 5);
 
 let lastUpdateTime = Date.now();
 let colorUpdateTimer = 0.0;
-update();
+
+// With reduced motion on, show one finished frame of the art instead of moving it.
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let heroVisible = true;
+let frameRequest = null;
+
+function drawStill () {
+    for (let i = 0; i < 40; i++)
+        step(0.016666);
+    render(null);
+}
+
+function start () {
+    if (reducedMotion.matches || frameRequest !== null || !heroVisible) return;
+    lastUpdateTime = Date.now();
+    frameRequest = requestAnimationFrame(update);
+}
+
+function stop () {
+    if (frameRequest !== null) cancelAnimationFrame(frameRequest);
+    frameRequest = null;
+}
+
+// Nothing is simulated while the hero is scrolled out of view.
+new IntersectionObserver(entries => {
+    heroVisible = entries[entries.length - 1].isIntersecting;
+    if (heroVisible) start();
+    else stop();
+}).observe(canvas);
+
+reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) stop();
+    else start();
+});
+
+window.addEventListener('resize', () => {
+    if (!reducedMotion.matches || !canvas.isConnected || !resizeCanvas()) return;
+    initFramebuffers();
+    render(null);
+});
+
+if (reducedMotion.matches) drawStill();
+else start();
 
 function update () {
+    frameRequest = null;
+    // The canvas is gone once the visitor moves to another page. Without this the
+    // loop kept running, and every return to the homepage added another one.
+    if (!canvas.isConnected) return;
+
     const dt = calcDeltaTime();
     if (resizeCanvas())
         initFramebuffers();
@@ -1043,7 +1090,7 @@ function update () {
     if (!config.PAUSED)
         step(dt);
     render(null);
-    requestAnimationFrame(update);
+    frameRequest = requestAnimationFrame(update);
 }
 
 function calcDeltaTime () {

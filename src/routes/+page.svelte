@@ -20,18 +20,18 @@
   path="/"
 />
 
-<div class="hero-fluid bg-light min-h-[100svh] md:min-h-[calc(100svh_-_10rem)] flex items-center">
+<div data-clear-header class="hero-fluid bg-light min-h-[100svh] md:min-h-[calc(100svh_-_10rem)] flex items-center">
   <canvas id="fluid-canvas" class="fluid-canvas"></canvas>
   <div class="container mx-auto px-4 pt-0">
     <div class="max-w-4xl">
-      <h1 class="text-[clamp(2rem,9.16vw,3.75rem)] md:text-6xl lg:text-7xl leading-[1.11] md:leading-[1.06] lg:leading-[1.06] tracking-[-0.02em] font-bold mb-8">
+      <h1 class="display mb-8">
         FREE.<br />
         FORM. <span class="text-lg md:text-2xl lg:text-3xl font-normal italic opacity-70">[EN]</span><br />
         FRIFORM. <span class="text-lg md:text-2xl lg:text-3xl font-normal italic opacity-70">[SV]</span>
       </h1>
       <a
         href="/contact"
-        class="inline-block bg-dark text-white px-8 py-4 text-lg font-medium hover:bg-opacity-90 transition-all"
+        class="button button-primary"
       >
         Get in touch
       </a>
@@ -42,29 +42,29 @@
 <section class="py-24 bg-gray">
   <div class="container mx-auto px-4">
     <div>
-      <h2 class="text-[clamp(1.75rem,7.63vw,3rem)] md:text-5xl leading-[1.2] md:leading-[1.06] tracking-[-0.02em] font-bold mb-16">
+      <h2 class="heading mb-16">
         Deeply technical AI.<br />
         Genuinely good design.
       </h2>
 
       <!-- Project showcases -->
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="bg-light p-6">
+      <div class="grid md:grid-cols-2 gap-x-8 gap-y-16">
+        <div>
           <picture class="block aspect-video mb-4">
             <source srcset="/images/optimized/mobile/coins-mobile.webp" media="(max-width: 767px)" type="image/webp">
             <source srcset="/images/optimized/desktop/coins.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/coins.webp" alt="Ceiling of colorful blown glass" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold">Custom Agentic AI</h3>
+          <h3 class="text-xl font-bold mb-2">Custom Agentic AI</h3>
           <p>Built custom network of AI agents plugging into Plaid and a proprietary database to turn raw financial data into real-time wealth management. Approved for App Store and spun out as standalone startup.</p>
         </div>
-        <div class="bg-light p-6">
+        <div>
           <picture class="block aspect-video mb-4">
             <source srcset="/images/optimized/mobile/cocktail-mobile.webp" media="(max-width: 767px)" type="image/webp">
             <source srcset="/images/optimized/desktop/cocktail.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/cocktail.webp" alt="Orange slice in a glass of pink drink against a blue background" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold">LLM Finetuning</h3>
+          <h3 class="text-xl font-bold mb-2">LLM Finetuning</h3>
           <p>Fine-tuned an open-source LLM on a custom-built dataset to create a domain-specific model purpose-built for generating song lyrics.</p>
         </div>
       </div>
@@ -72,7 +72,7 @@
       <div class="mt-16">
         <a 
           href="/work" 
-          class="inline-block border-2 border-dark px-8 py-4 text-lg font-medium hover:bg-dark hover:text-white transition-all"
+          class="button button-secondary"
         >
           View more
         </a>
