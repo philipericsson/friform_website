@@ -27,7 +27,7 @@
           <picture class="block aspect-video mb-4">
             <source srcset="/images/optimized/mobile/cocktail-mobile.webp" media="(max-width: 767px)" type="image/webp">
             <source srcset="/images/optimized/desktop/cocktail.webp" media="(min-width: 768px)" type="image/webp">
-            <img src="/images/optimized/desktop/cocktail.webp" alt="Orange slice in a glass of pink drink against a blue sky" class="w-full h-full object-cover">
+            <img src="/images/optimized/desktop/cocktail.webp" alt="Orange slice in a glass of pink drink against a blue background" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold">LLM Finetuning</h3>
           <p>Fine-tuned an open-source LLM on a custom-built dataset to create a domain-specific model purpose-built for generating song lyrics.</p>

@@ -572,12 +572,14 @@
     background: #ffffff;
     /* 5.9:1 on white. The old 15% ink was 1.4:1, under the 3:1 minimum for controls. */
     border: 0.0625rem solid #646464;
-    transition: border-color 0.15s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
+  /* The border thickens as well as darkening: gray to ink on a 1px line alone is too subtle to see */
   .form-field:focus {
     outline: none;
     border-color: #222222;
+    box-shadow: 0 0 0 0.0625rem #222222;
   }
 
   .hero-nyc {
