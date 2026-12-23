@@ -201,11 +201,8 @@
         <!-- Logo sits at the right edge at every breakpoint -->
         <div class="flex justify-end">
           <a href="/" class="flex items-center cursor-pointer" aria-label="Friform home">
-            <picture>
-              <source srcset="/images/optimized/mobile/logo.webp" media="(max-width: 767px)" type="image/webp">
-              <source srcset="/images/optimized/desktop/logo.webp" media="(min-width: 768px)" type="image/webp">
-              <img src="/images/logo.png" alt="" class="h-12 w-auto shrink-0" />
-            </picture>
+            <!-- Line version of the stool: the engraving's fine lines blur below 96px -->
+            <img src="/brand/stool-line.svg" alt="" width="41" height="48" class="h-12 w-auto shrink-0" />
             <span class="logo-wordmark text-2xl font-bold tracking-tight" class:logo-wordmark-collapsed={logoCollapsed && !mobileMenuOpen}>FRIFORM</span>
           </a>
         </div>

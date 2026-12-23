@@ -10,13 +10,10 @@ The official website for Friform, a tech studio based in NYC. This website showc
 
 ## Design Philosophy
 
-The website follows a minimalist design approach inspired by clean, modern aesthetics. Key features include:
+Black and white, with Inter for all type. Color comes from the photos and the homepage fluid
+effect, never from the interface. Corners are square, and text and pictures share one left edge.
 
-- Centered logo with a playful animation on hover
-- Split navigation with a fixed header
-- Primary color: pastel yellow (#ffe774)
-- Focus on whitespace and typography
-- Responsive design for all device sizes
+The logo files, colors and rules are in [brand/](brand/README.md).
 
 ## Development
 
@@ -36,7 +33,9 @@ npm run build
 ## Structure
 
 - `/src/routes/` - Contains all pages and layouts
-- `/static/images/` - Image assets including the logo
+- `/static/images/` - Photos
+- `/static/brand/` - The two stool drawings the site uses
+- `/brand/` - Logo files, icons and brand rules (not published with the site)
 - `/src/app.css` - Global CSS styles
 
 ## Version Strategy

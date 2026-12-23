@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import Seo from '$lib/Seo.svelte';
 
   /** @type {import('./$types').PageData} */
   export let data;
@@ -200,9 +201,13 @@
   }
 </script>
 
+<Seo
+  title="Contact | FRIFORM"
+  description="Get in touch with Friform, a technology studio based in NYC"
+  path="/contact"
+/>
+
 <svelte:head>
-  <title>Contact | FRIFORM</title>
-  <meta name="description" content="Get in touch with Friform, a technology studio based in NYC">
   <style>
     /* Custom styling for reCAPTCHA to make it look better */
     .grecaptcha-badge { 
@@ -242,7 +247,7 @@
 
 <section class="bg-light py-24 md:py-32">
   <div class="container mx-auto px-4">
-    <div class="max-w-6xl mx-auto flex flex-col gap-12 md:flex-row md:items-center md:gap-16">
+    <div class="flex flex-col gap-12 md:flex-row md:items-center md:gap-16">
       <div class="md:flex-1">
         <p class="section-label">The name</p>
 
@@ -257,16 +262,14 @@
       </div>
 
       <div class="shrink-0 md:order-first md:w-[38%] lg:w-[36%]">
-        <picture>
-          <source srcset="/images/optimized/mobile/stool-mobile.webp" media="(max-width: 767px)" type="image/webp">
-          <source srcset="/images/optimized/desktop/stool.webp" media="(min-width: 768px)" type="image/webp">
-          <img
-            src="/images/optimized/desktop/stool.webp"
-            alt="Line drawing of Alvar Aalto's three-legged Stool 60, the object the Friform logo is drawn from"
-            class="mx-auto w-full max-w-[15rem] md:max-w-none"
-            loading="lazy"
-          />
-        </picture>
+        <img
+          src="/brand/stool-engraving.svg"
+          alt="Line drawing of Alvar Aalto's three-legged Stool 60, the object the Friform logo is drawn from"
+          width="1035"
+          height="1215"
+          class="mx-auto h-auto w-full max-w-[15rem] md:max-w-none"
+          loading="lazy"
+        />
       </div>
     </div>
   </div>
@@ -274,7 +277,7 @@
 
 <section class="bg-gray py-24 md:py-32">
   <div class="container mx-auto px-4">
-    <div class="max-w-4xl mx-auto">
+    <div>
       <h2 class="text-[clamp(1.875rem,8vw,3.25rem)] md:text-5xl lg:text-6xl leading-[1.08] md:leading-[1.04] tracking-[-0.02em] font-bold mb-12">
         SAY<br />
         HELLO.
@@ -567,7 +570,8 @@
     width: 100%;
     padding: 0.75rem;
     background: #ffffff;
-    border: 0.0625rem solid rgba(34, 34, 34, 0.15);
+    /* 5.9:1 on white. The old 15% ink was 1.4:1, under the 3:1 minimum for controls. */
+    border: 0.0625rem solid #646464;
     transition: border-color 0.15s ease;
   }
 

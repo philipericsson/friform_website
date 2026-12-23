@@ -7,6 +7,3 @@ export function load() {
     recaptchaSiteKey
   };
 }
-
-// Disable prerendering for this page
-export const prerender = false; 

@@ -7,7 +7,8 @@ const config = {
 		adapter: adapter({
 			// Named 404.html (not index.html) so the SPA fallback doesn't overwrite
 			// the prerendered homepage, and so GitHub Pages serves it automatically
-			// for any route that isn't a static file (e.g. /contact).
+			// for unknown addresses. Real pages must be prerendered: anything that falls
+			// through to this file is sent with a 404 status, which search engines skip.
 			fallback: '404.html'
 		})
 	}

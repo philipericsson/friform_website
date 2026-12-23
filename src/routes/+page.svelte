@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import Seo from '$lib/Seo.svelte';
 
   onMount(() => {
     const script = document.createElement('script');
@@ -13,10 +14,11 @@
   });
 </script>
 
-<svelte:head>
-  <title>FRIFORM | Tech Studio</title>
-  <meta name="description" content="Friform is a technology studio based in NYC">
-</svelte:head>
+<Seo
+  title="FRIFORM | Tech Studio"
+  description="Friform is a technology studio based in NYC"
+  path="/"
+/>
 
 <div class="hero-fluid bg-light min-h-[100svh] md:min-h-[calc(100svh_-_10rem)] flex items-center">
   <canvas id="fluid-canvas" class="fluid-canvas"></canvas>
@@ -39,7 +41,7 @@
 
 <section class="py-24 bg-gray">
   <div class="container mx-auto px-4">
-    <div class="max-w-4xl mx-auto">
+    <div>
       <h2 class="text-[clamp(1.75rem,7.63vw,3rem)] md:text-5xl leading-[1.2] md:leading-[1.06] tracking-[-0.02em] font-bold mb-16">
         Deeply technical AI.<br />
         Genuinely good design.
@@ -51,7 +53,7 @@
           <picture class="block aspect-video mb-4">
             <source srcset="/images/optimized/mobile/coins-mobile.webp" media="(max-width: 767px)" type="image/webp">
             <source srcset="/images/optimized/desktop/coins.webp" media="(min-width: 768px)" type="image/webp">
-            <img src="/images/optimized/desktop/coins.webp" alt="Custom Agentic AI" class="w-full h-full object-cover">
+            <img src="/images/optimized/desktop/coins.webp" alt="Ceiling of colorful blown glass" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold">Custom Agentic AI</h3>
           <p>Built custom network of AI agents plugging into Plaid and a proprietary database to turn raw financial data into real-time wealth management. Approved for App Store and spun out as standalone startup.</p>
@@ -60,14 +62,14 @@
           <picture class="block aspect-video mb-4">
             <source srcset="/images/optimized/mobile/cocktail-mobile.webp" media="(max-width: 767px)" type="image/webp">
             <source srcset="/images/optimized/desktop/cocktail.webp" media="(min-width: 768px)" type="image/webp">
-            <img src="/images/optimized/desktop/cocktail.webp" alt="LLM Finetuning" class="w-full h-full object-cover">
+            <img src="/images/optimized/desktop/cocktail.webp" alt="Orange slice in a glass of pink drink against a blue sky" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold">LLM Finetuning</h3>
           <p>Fine-tuned an open-source LLM on a custom-built dataset to create a domain-specific model purpose-built for generating song lyrics.</p>
         </div>
       </div>
       
-      <div class="mt-16 text-center">
+      <div class="mt-16">
         <a 
           href="/work" 
           class="inline-block border-2 border-dark px-8 py-4 text-lg font-medium hover:bg-dark hover:text-white transition-all"
