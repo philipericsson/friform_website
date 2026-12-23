@@ -9,6 +9,13 @@
 		<link rel="manifest" href="%sveltekit.assets%/manifest.json" />
 		<meta name="theme-color" content="#FFFFFF" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			// The homepage stool draws itself once per visit
+			try {
+				if (sessionStorage.getItem('stool-drawn'))
+					document.documentElement.classList.add('stool-drawn');
+			} catch (e) {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

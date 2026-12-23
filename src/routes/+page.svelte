@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Seo from '$lib/Seo.svelte';
+  import StoolDraw from '$lib/StoolDraw.svelte';
 
   onMount(() => {
     const script = document.createElement('script');
@@ -22,7 +23,7 @@
 
 <div class="hero-fluid bg-light min-h-[100svh] md:min-h-[calc(100svh_-_10rem)] flex items-center">
   <canvas id="fluid-canvas" class="fluid-canvas"></canvas>
-  <div class="container mx-auto px-4 pt-0">
+  <div class="container mx-auto px-4 pt-0 flex items-center justify-between gap-8">
     <div class="max-w-4xl">
       <h1 class="text-[clamp(2rem,9.16vw,3.75rem)] md:text-6xl lg:text-7xl leading-[1.11] md:leading-[1.06] lg:leading-[1.06] tracking-[-0.02em] font-bold mb-8">
         FREE.<br />
@@ -35,6 +36,10 @@
       >
         Get in touch
       </a>
+    </div>
+    <!-- Desktop only: on phones the headline fills the width -->
+    <div class="hidden lg:block w-[min(26rem,52svh)] shrink-0 lg:mr-8 xl:mr-24">
+      <StoolDraw />
     </div>
   </div>
 </div>
