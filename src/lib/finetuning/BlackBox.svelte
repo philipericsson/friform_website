@@ -1,5 +1,5 @@
 <script lang="ts">
-	// A black box marked LLM. It comes apart into strings over a sound hole, and the
+	// A black box marked LLM. It comes apart into strings over a record, and the
 	// strings can be plucked with a cursor or a finger.
 	import { untrack } from 'svelte';
 	import { ORANGE, PINK, RED, SKY } from './colors';
@@ -11,7 +11,8 @@
 		[0.76, '#fff'],
 		[0.72, ORANGE],
 		[0.5, RED],
-		[0.34, '#000']
+		[0.34, '#fff'],
+		[0.045, '#000']
 	];
 	const NOTES = [0, 3, 5, 7, 10];
 	const smooth = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
