@@ -57,18 +57,27 @@ let config = {
     // A stroke keeps one colour; a new one is picked only after a pause.
     COLOR_IDLE_TIMEOUT: 250,
     SHADING: true,
+    // The hero's inks, taken from the two project pictures below it: flame,
+    // orange, sky, pink and cobalt. They mix like ink on paper, not like light.
+    INKS: ['#EE4A22', '#FB9412', '#5BB9E6', '#F9AEA8', '#6385F0'],
+    INK_STRENGTH: 1.8,
+    // Overlapping inks deepen up to this much absorption, then stop.
+    INK_CEILING: 1.45,
+    // How much of the grey made by overlapping opposite colours is taken out.
+    INK_CLEAN: 0.75,
     COLORFUL: true,
     COLOR_UPDATE_SPEED: 10,
     PAUSED: false,
     BACK_COLOR: { r: 255, g: 255, b: 255 },
     TRANSPARENT: false,
-    BLOOM: true,
+    // Glow effects for light on black. Ink on white doesn't use them.
+    BLOOM: false,
     BLOOM_ITERATIONS: 8,
     BLOOM_RESOLUTION: 256,
     BLOOM_INTENSITY: 0.8,
     BLOOM_THRESHOLD: 0.6,
     BLOOM_SOFT_KNEE: 0.7,
-    SUNRAYS: true,
+    SUNRAYS: false,
     SUNRAYS_RESOLUTION: 196,
     SUNRAYS_WEIGHT: 1.0,
 }
@@ -93,6 +102,9 @@ function pointerPrototype () {
 }
 
 const UNCLAMPED = 1.0e6;
+// Share of an ink's full strength laid down by a single mark.
+const DYE_PER_MARK = 0.15;
+let inkBag = [];
 
 let pointers = [];
 let splatStack = [];
@@ -411,19 +423,13 @@ const displayShaderSource = `
     varying vec2 vT;
     varying vec2 vB;
     uniform sampler2D uTexture;
-    uniform sampler2D uBloom;
-    uniform sampler2D uSunrays;
-    uniform sampler2D uDithering;
-    uniform vec2 ditherScale;
     uniform vec2 texelSize;
-
-    vec3 linearToGamma (vec3 color) {
-        color = max(color, vec3(0));
-        return max(1.055 * pow(color, vec3(0.416666667)) - 0.055, vec3(0));
-    }
+    uniform float inkCeiling;
+    uniform float inkClean;
 
     void main () {
-        vec3 c = texture2D(uTexture, vUv).rgb;
+        // The dye holds how much light each channel absorbs, so blank is white paper.
+        vec3 ink = texture2D(uTexture, vUv).rgb;
 
     #ifdef SHADING
         vec3 lc = texture2D(uTexture, vL).rgb;
@@ -438,31 +444,14 @@ const displayShaderSource = `
         vec3 l = vec3(0.0, 0.0, 1.0);
 
         float diffuse = clamp(dot(n, l) + 0.7, 0.7, 1.0);
-        c *= diffuse;
+        ink *= 1.0 + 0.5 * (1.0 - diffuse);
     #endif
 
-    #ifdef BLOOM
-        vec3 bloom = texture2D(uBloom, vUv).rgb;
-    #endif
+        ink -= inkClean * min(ink.r, min(ink.g, ink.b));
+        float deepest = max(ink.r, max(ink.g, ink.b));
+        ink *= inkCeiling * (1.0 - exp(-deepest / inkCeiling)) / max(deepest, 1e-4);
 
-    #ifdef SUNRAYS
-        float sunrays = texture2D(uSunrays, vUv).r;
-        c *= sunrays;
-    #ifdef BLOOM
-        bloom *= sunrays;
-    #endif
-    #endif
-
-    #ifdef BLOOM
-        float noise = texture2D(uDithering, vUv * ditherScale).r;
-        noise = noise * 2.0 - 1.0;
-        bloom += noise / 255.0;
-        bloom = linearToGamma(bloom);
-        c += bloom;
-    #endif
-
-        float a = max(c.r, max(c.g, c.b));
-        gl_FragColor = vec4(c, a);
+        gl_FragColor = vec4(exp(-ink), 1.0);
     }
 `;
 
@@ -588,7 +577,7 @@ const splatShader = compileShader(gl.FRAGMENT_SHADER, `
     uniform vec3 color;
     uniform vec2 point;
     uniform float radius;
-    uniform float maxValue;
+    uniform vec3 maxValue;
 
     void main () {
         vec2 p = vUv - point.xy;
@@ -599,7 +588,7 @@ const splatShader = compileShader(gl.FRAGMENT_SHADER, `
         // then saturate to their colour rather than climbing every channel past
         // 1.0, which is what turned the core white. Never subtracts, so marks
         // laid over a brighter area leave it alone.
-        vec3 headroom = max(vec3(0.0), vec3(maxValue) - base);
+        vec3 headroom = max(vec3(0.0), maxValue - base);
         gl_FragColor = vec4(base + min(splat, headroom), 1.0);
     }
 `);
@@ -818,7 +807,7 @@ let bloomFramebuffers = [];
 let sunrays;
 let sunraysTemp;
 
-let ditheringTexture = createTextureAsync('LDR_LLL1_0.png');
+let ditheringTexture = config.BLOOM ? createTextureAsync('LDR_LLL1_0.png') : null;
 
 const blurProgram            = new Program(blurVertexShader, blurShader);
 const copyProgram            = new Program(baseVertexShader, copyShader);
@@ -1028,7 +1017,8 @@ function updateKeywords () {
 
 updateKeywords();
 initFramebuffers();
-multipleSplats(parseInt(Math.random() * 20) + 5);
+// Ink leaves white paper between marks, so the opening burst needs enough of them.
+multipleSplats(Math.floor(Math.random() * 7) + 12);
 
 let lastUpdateTime = Date.now();
 let colorUpdateTimer = 0.0;
@@ -1249,14 +1239,8 @@ function drawDisplay (target) {
     if (config.SHADING)
         gl.uniform2f(displayMaterial.uniforms.texelSize, 1.0 / width, 1.0 / height);
     gl.uniform1i(displayMaterial.uniforms.uTexture, dye.read.attach(0));
-    if (config.BLOOM) {
-        gl.uniform1i(displayMaterial.uniforms.uBloom, bloom.attach(1));
-        gl.uniform1i(displayMaterial.uniforms.uDithering, ditheringTexture.attach(2));
-        let scale = getTextureScale(ditheringTexture, width, height);
-        gl.uniform2f(displayMaterial.uniforms.ditherScale, scale.x, scale.y);
-    }
-    if (config.SUNRAYS)
-        gl.uniform1i(displayMaterial.uniforms.uSunrays, sunrays.attach(3));
+    gl.uniform1f(displayMaterial.uniforms.inkCeiling, config.INK_CEILING);
+    gl.uniform1f(displayMaterial.uniforms.inkClean, config.INK_CLEAN);
     blit(target);
 }
 
@@ -1408,13 +1392,16 @@ function splat (x, y, dx, dy, color, radius = config.SPLAT_RADIUS, dyeCeiling = 
     gl.uniform2f(splatProgram.uniforms.point, x, y);
     gl.uniform3f(splatProgram.uniforms.color, dx, dy, 0.0);
     gl.uniform1f(splatProgram.uniforms.radius, correctRadius(radius / 100.0));
-    gl.uniform1f(splatProgram.uniforms.maxValue, UNCLAMPED);
+    gl.uniform3f(splatProgram.uniforms.maxValue, UNCLAMPED, UNCLAMPED, UNCLAMPED);
     blit(velocity.write);
     velocity.swap();
 
     gl.uniform1i(splatProgram.uniforms.uTarget, dye.read.attach(0));
     gl.uniform3f(splatProgram.uniforms.color, color.r, color.g, color.b);
-    gl.uniform1f(splatProgram.uniforms.maxValue, dyeCeiling);
+    // A capped mark stops at its own ink in every channel, so painting over one
+    // spot never drifts to another hue.
+    const full = dyeCeiling / DYE_PER_MARK;
+    gl.uniform3f(splatProgram.uniforms.maxValue, color.r * full, color.g * full, color.b * full);
     blit(dye.write);
     dye.swap();
 }
@@ -1568,36 +1555,20 @@ function correctDeltaY (delta) {
     return delta;
 }
 
+// Deals every ink once before repeating one, so each burst shows the whole palette.
 function generateColor () {
-    let c = HSVtoRGB(Math.random(), 1.0, 1.0);
-    c.r *= 0.15;
-    c.g *= 0.15;
-    c.b *= 0.15;
-    return c;
-}
-
-function HSVtoRGB (h, s, v) {
-    let r, g, b, i, f, p, q, t;
-    i = Math.floor(h * 6);
-    f = h * 6 - i;
-    p = v * (1 - s);
-    q = v * (1 - f * s);
-    t = v * (1 - (1 - f) * s);
-
-    switch (i % 6) {
-        case 0: r = v, g = t, b = p; break;
-        case 1: r = q, g = v, b = p; break;
-        case 2: r = p, g = v, b = t; break;
-        case 3: r = p, g = q, b = v; break;
-        case 4: r = t, g = p, b = v; break;
-        case 5: r = v, g = p, b = q; break;
+    if (inkBag.length === 0) {
+        inkBag = config.INKS.slice();
+        for (let i = inkBag.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [inkBag[i], inkBag[j]] = [inkBag[j], inkBag[i]];
+        }
     }
-
-    return {
-        r,
-        g,
-        b
-    };
+    const hex = inkBag.pop();
+    const absorb = start =>
+        -Math.log(Math.max(parseInt(hex.slice(start, start + 2), 16) / 255, 0.02))
+        * config.INK_STRENGTH * DYE_PER_MARK;
+    return { r: absorb(1), g: absorb(3), b: absorb(5) };
 }
 
 function normalizeColor (input) {
