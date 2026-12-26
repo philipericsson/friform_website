@@ -57,8 +57,8 @@
             <source srcset="/images/optimized/desktop/coins.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/coins.webp" alt="Ceiling of colorful blown glass" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2">Krona</h3>
-          <p>Money management for people who grew up online. Ask a question and custom AI agents answer in plain words, using your own bank data. If something needs your attention, they speak up first. Approved for the App Store.</p>
+          <h3 class="text-xl font-bold mb-2">Custom Agentic AI</h3>
+          <p>A money app where AI agents answer your questions using your own bank data. Approved for the App Store.</p>
           <p class="mt-3">
             <a href="/work/krona" class="font-bold after:absolute after:inset-0">
               <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See Krona</span>
