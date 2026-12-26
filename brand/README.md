@@ -30,6 +30,21 @@ Pick the stool by its height:
 
 Graphite is 5.9:1 on white and 5.2:1 on mist, so it passes WCAG AA for text of any size.
 
+### Hero inks
+
+The homepage animation is the one place outside the pictures with color. Its five inks come from the
+two project pictures below it, and they mix like ink on paper.
+
+| Name   | Hex       |
+| ------ | --------- |
+| Flame  | `#EE4A22` |
+| Orange | `#FB9412` |
+| Sky    | `#5BB9E6` |
+| Pink   | `#F9AEA8` |
+| Cobalt | `#6385F0` |
+
+Use them only in the hero, never for text, buttons or backgrounds.
+
 ## Type
 
 Inter for everything.
