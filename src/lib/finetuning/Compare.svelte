@@ -86,13 +86,12 @@
 		</div>
 	</div>
 
-	<div class="container mx-auto px-4 py-8 md:py-10 grid md:grid-cols-2 gap-x-8 gap-y-5">
-		<p class="text-lg md:text-xl leading-relaxed md:leading-relaxed md:min-h-[6rem] text-pretty" aria-live="polite">
+	<div class="container mx-auto px-4 py-8 md:py-10">
+		<p
+			class="max-w-[60ch] text-lg md:text-xl leading-relaxed md:leading-relaxed md:min-h-[6rem] text-pretty"
+			aria-live="polite"
+		>
 			{reply.verdict}
-		</p>
-		<p class="text-pretty">
-			The replies are real. The odds are informed guesses based on them, not measurements, because the
-			project saved what the model wrote and not its odds.
 		</p>
 	</div>
 </div>
