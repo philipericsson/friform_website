@@ -72,7 +72,7 @@
       
       <div class="mt-16">
         <a 
-          href="/work" 
+          href="/work/" 
           class="button button-secondary"
         >
           View more

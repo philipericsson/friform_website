@@ -5,7 +5,7 @@
 <Seo
   title="Our Work | FRIFORM"
   description="Portfolio of work from Friform, a technology studio based in NYC"
-  path="/work"
+  path="/work/"
 />
 
 <div class="bg-light min-h-[60svh] pt-12 pb-24">

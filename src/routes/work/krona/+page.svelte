@@ -124,5 +124,7 @@
 		Screens redrawn for this page from the original app. All figures are sample data. Krona was active
 		through 2025.
 	</p>
-	<a href={resolve('/work')} class="font-bold underline underline-offset-4 shrink-0">All projects</a>
+	<!-- The Work page lives at /work/, and resolve() has no form with the trailing slash -->
+	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+	<a href={`${resolve('/work')}/`} class="font-bold underline underline-offset-4 shrink-0">All projects</a>
 </div>
