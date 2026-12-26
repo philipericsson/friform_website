@@ -141,7 +141,7 @@
 <div class="container mx-auto px-4 py-10 flex flex-col md:flex-row md:items-baseline md:justify-between gap-4">
 	<p class="max-w-prose text-pretty">
 		The small model is a word counter built for this page. The before and after replies come from the
-		original research project at Cornell University.
+		original research project at Cornell University in 2023.
 	</p>
 	<!-- The Work page lives at /work/, and resolve() has no form with the trailing slash -->
 	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
