@@ -5,7 +5,7 @@
 <Seo
   title="Our Work | FRIFORM"
   description="Portfolio of work from Friform, a technology studio based in NYC"
-  path="/work"
+  path="/work/"
 />
 
 <div class="bg-light min-h-[60svh] pt-12 pb-24">
@@ -14,15 +14,16 @@
       <h1 class="display">SELECTED<br />PROJECTS.</h1>
 
       <div class="grid md:grid-cols-2 gap-x-8 gap-y-16 mt-16">
-        <div>
+        <a href="/work/krona" class="group block">
           <picture class="block aspect-video mb-4">
             <source srcset="/images/optimized/mobile/coins-mobile.webp" media="(max-width: 767px)" type="image/webp">
             <source srcset="/images/optimized/desktop/coins.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/coins.webp" alt="Ceiling of colorful blown glass" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2">Custom Agentic AI</h3>
+          <h3 class="text-xl font-bold mb-2 group-hover:underline underline-offset-4">Custom Agentic AI</h3>
           <p>Built custom network of AI agents plugging into Plaid and a proprietary database to turn raw financial data into real-time wealth management. Approved for App Store and spun out as standalone startup.</p>
-        </div>
+          <p class="mt-3 font-bold underline underline-offset-4">See Krona</p>
+        </a>
         <div>
           <picture class="block aspect-video mb-4">
             <source srcset="/images/optimized/mobile/cocktail-mobile.webp" media="(max-width: 767px)" type="image/webp">
