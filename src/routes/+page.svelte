@@ -49,16 +49,23 @@
 
       <!-- Project showcases -->
       <div class="grid md:grid-cols-2 gap-x-8 gap-y-16">
-        <a href="/work/krona" class="group block">
+        <!-- The link's ::after stretches over the card, so the whole card is clickable
+             while only "See Krona" is read out as the link -->
+        <div class="group relative">
           <picture class="block aspect-video mb-4">
             <source srcset="/images/optimized/mobile/coins-mobile.webp" media="(max-width: 767px)" type="image/webp">
             <source srcset="/images/optimized/desktop/coins.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/coins.webp" alt="Ceiling of colorful blown glass" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2 group-hover:underline underline-offset-4">Custom Agentic AI</h3>
+          <h3 class="text-xl font-bold mb-2">Custom Agentic AI</h3>
           <p>Built custom network of AI agents plugging into Plaid and a proprietary database to turn raw financial data into real-time wealth management. Approved for App Store and spun out as standalone startup.</p>
-          <p class="mt-3 font-bold underline underline-offset-4">See Krona</p>
-        </a>
+          <p class="mt-3">
+            <a href="/work/krona" class="font-bold after:absolute after:inset-0">
+              <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See Krona</span>
+              <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-1 group-focus-within:translate-x-1 motion-reduce:transition-none">→</span>
+            </a>
+          </p>
+        </div>
         <div>
           <picture class="block aspect-video mb-4">
             <source srcset="/images/optimized/mobile/cocktail-mobile.webp" media="(max-width: 767px)" type="image/webp">
