@@ -23,7 +23,7 @@
             <img src="/images/optimized/desktop/coins.webp" alt="Ceiling of colorful blown glass" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold mb-2">Custom Agentic AI</h3>
-          <p>Built custom network of AI agents plugging into Plaid and a proprietary database to turn raw financial data into real-time wealth management. Approved for App Store and spun out as standalone startup.</p>
+          <p>Built a money app on custom AI agents, Plaid and its own database, so answers come from your real bank data. Approved for the App Store.</p>
           <p class="mt-3">
             <a href="/work/krona" class="font-bold after:absolute after:inset-0">
               <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See Krona</span>
