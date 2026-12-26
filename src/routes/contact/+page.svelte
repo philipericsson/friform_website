@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import Seo from '$lib/Seo.svelte';
+  import Seo from '#lib/Seo.svelte';
 
   /** @type {import('./$types').PageData} */
   export let data;

@@ -26,7 +26,9 @@
 		if (mobileMenuOpen) headerHidden = false;
 	}
 
-	afterNavigate(() => {
+	afterNavigate(({ shallow }) => {
+		// SvelteKit 3 also calls this for shallow routing, which is not a page change
+		if (shallow) return;
 		mobileMenuOpen = false;
 		updateHeaderGround();
 	});

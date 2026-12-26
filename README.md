@@ -4,7 +4,7 @@ The official website for Friform, a tech studio based in New York. Three pages â
 
 ## Technology Stack
 
-- **Framework**: SvelteKit (Svelte 5) with `adapter-static`, built as a fully static site
+- **Framework**: SvelteKit 3 (Svelte 5, Vite 8) with `adapter-static`, built as a fully static site. Needs Node 22.17 or newer, and the config lives in `vite.config.ts`
 - **Styling**: Tailwind CSS v3
 - **Language**: TypeScript
 - **Contact form**: EmailJS + reCAPTCHA v2 (see `CONTACT_FORM_SETUP.md`)
