@@ -26,8 +26,8 @@
     <div class="max-w-4xl">
       <h1 class="display mb-8">
         FREE.<br />
-        FORM. <span class="text-lg md:text-2xl lg:text-3xl font-normal italic opacity-70">[EN]</span><br />
-        FRIFORM. <span class="text-lg md:text-2xl lg:text-3xl font-normal italic opacity-70">[SV]</span>
+        FORM. <span class="text-lg md:text-2xl lg:text-3xl font-normal italic opacity-90">[EN]</span><br />
+        FRIFORM. <span class="text-lg md:text-2xl lg:text-3xl font-normal italic opacity-90">[SV]</span>
       </h1>
       <a
         href="/contact"
