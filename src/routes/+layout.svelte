@@ -6,7 +6,7 @@
 
 	const navLinks = [
 		{ href: '/', label: 'Home' },
-		{ href: '/work', label: 'Work' },
+		{ href: '/work/', label: 'Work' },
 		{ href: '/contact', label: 'Contact' }
 	];
 
@@ -44,8 +44,8 @@
 	// Match on a normalised path: a trailing slash or a direct .html hit would
 	// otherwise silently drop the current-page marker.
 	function isCurrent(href: string) {
-		const path = page.url.pathname.replace(/\.html$/, '').replace(/\/+$/, '');
-		return (path || '/') === href;
+		const normalise = (p: string) => p.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+		return normalise(page.url.pathname) === normalise(href);
 	}
 
 	// Lock the page behind the overlay. Parking the body at a negative offset is the
