@@ -2,6 +2,7 @@
 	// The dataset as a crate of records to flip through
 	import Disc from './Disc.svelte';
 	import Pill from './Pill.svelte';
+	import Turntable from './Turntable.svelte';
 	import { PINK } from './colors';
 	import { SONGS } from './songs';
 
@@ -34,11 +35,9 @@
 
 		<div class="crate">
 			<div class="playing" aria-live="polite">
-				<div class="spin"><Disc index={current} /></div>
-				<div>
-					<h3>{song.title}</h3>
-					<p>{song.artist}</p>
-				</div>
+				<Turntable index={current} />
+				<h3>{song.title}</h3>
+				<p>{song.artist}</p>
 				<p class="note"><b>{song.genre}.</b> {song.note ?? ''}</p>
 			</div>
 			<div class="discs">
@@ -63,25 +62,9 @@
 		margin-top: 1.75rem;
 	}
 
-	.playing {
-		display: grid;
-		grid-template-columns: 112px 1fr;
-		gap: 0 1.125rem;
-		align-items: center;
-	}
-
-	.spin {
-		animation: spin 9s linear infinite;
-	}
-
-	@keyframes spin {
-		to {
-			transform: rotate(1turn);
-		}
-	}
-
 	h3 {
-		font-size: 1.5rem;
+		margin-top: 1.25rem;
+		font-size: 1.75rem;
 		font-weight: 700;
 		line-height: 1.1;
 		letter-spacing: -0.035em;
@@ -89,13 +72,12 @@
 	}
 
 	h3 + p {
-		margin-top: 0.5rem;
+		margin-top: 0.25rem;
 	}
 
 	.note {
-		grid-column: 1 / -1;
-		min-height: 6em;
-		margin-top: 0.875rem;
+		min-height: 4.5em;
+		margin-top: 0.75rem;
 	}
 
 	.discs {
@@ -138,25 +120,13 @@
 			margin-top: clamp(1.75rem, 4vw, 3rem);
 		}
 
-		.playing {
-			display: block;
-		}
-
-		.spin {
-			max-width: 440px;
-			margin-bottom: 1.75rem;
-		}
-
 		h3 {
+			margin-top: 1.75rem;
 			font-size: clamp(1.75rem, 3.2vw, 2.5rem);
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.spin {
-			animation: none;
-		}
-
 		button {
 			transition: none;
 		}

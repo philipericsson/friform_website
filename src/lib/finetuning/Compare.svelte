@@ -56,26 +56,23 @@
 			{/each}
 		</ul>
 		<h4>What it wrote</h4>
-		<p><span class="opening">{reply.hidden ? '… ' : reply.opening}</span>{words(reply[when], shown)}</p>
+		<p><span class="opening">{reply.given ? `[${reply.given}] ` : reply.opening}</span>{words(reply[when], shown)}</p>
 	</div>
 {/snippet}
 
 <div style:--orange={ORANGE} style:--sky={SKY}>
-	<div class="bg-black text-white">
-		<div class="container mx-auto px-4 py-10 md:py-16">
-			<p class="mb-4">Pick an opening</p>
-			<div class="flex flex-wrap gap-2" role="group" aria-label="Openings">
-				{#each REPLIES as { opening }, i (opening)}
-					<Pill
-						light
-						pressed={i === current}
-						onclick={() => {
-							current = i;
-							type();
-						}}>{opening}</Pill
-					>
-				{/each}
-			</div>
+	<div class="container mx-auto px-4 pb-8 md:pb-12">
+		<p class="mb-4">Pick an opening</p>
+		<div class="flex flex-wrap gap-2" role="group" aria-label="Openings">
+			{#each REPLIES as { opening }, i (opening)}
+				<Pill
+					pressed={i === current}
+					onclick={() => {
+						current = i;
+						type();
+					}}>{opening}</Pill
+				>
+			{/each}
 		</div>
 	</div>
 
@@ -162,6 +159,10 @@
 		transform: scaleX(var(--share));
 		transform-origin: left;
 		transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.before li {
+		background: rgb(0 0 0 / 0.07);
 	}
 
 	.picked::before {

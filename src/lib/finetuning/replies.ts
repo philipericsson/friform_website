@@ -6,8 +6,8 @@
 type Chance = { word: string; before: number; after: number };
 export type Reply = {
 	opening: string;
-	/** Named instead of quoted, because the opening is a line from a song. */
-	hidden?: boolean;
+	/** Shown in brackets in place of the opening, when that is a line from a song. */
+	given?: string;
 	before: string;
 	after: string;
 	verdict: string;
@@ -34,8 +34,8 @@ export const REPLIES: Reply[] = [
 		picked: { before: 0, after: 2 }
 	},
 	{
-		opening: 'A Jay-Z line about problems',
-		hidden: true,
+		opening: '99 Problems',
+		given: 'a line from 99 Problems by Jay-Z',
 		before:
 			'that’s an easy one!\n\nA:\n\nYou can get the error number from the error message:\n\nif (errorCode == -1) {\n    std::cout << "',
 		after:
@@ -52,8 +52,8 @@ export const REPLIES: Reply[] = [
 		picked: { before: 2, after: 4 }
 	},
 	{
-		opening: 'The start of Hotel California',
-		hidden: true,
+		opening: 'Hotel California',
+		given: 'the first four lines of Hotel California',
 		before:
 			'Closer to my face. I am alone. I have no one to talk to. What’s wrong, I think? What’s wrong? No one? What does it matter?',
 		after:

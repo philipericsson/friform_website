@@ -2,11 +2,11 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 
-	type Props = HTMLButtonAttributes & { pressed?: boolean; solid?: boolean; light?: boolean; children: Snippet };
-	let { pressed, solid = false, light = false, children, ...rest }: Props = $props();
+	type Props = HTMLButtonAttributes & { pressed?: boolean; solid?: boolean; children: Snippet };
+	let { pressed, solid = false, children, ...rest }: Props = $props();
 </script>
 
-<button type="button" aria-pressed={pressed} class={{ solid, light }} {...rest}>{@render children()}</button>
+<button type="button" aria-pressed={pressed} class={{ solid }} {...rest}>{@render children()}</button>
 
 <style>
 	button {
@@ -22,11 +22,6 @@
 		transition:
 			background-color 0.15s,
 			color 0.15s;
-	}
-
-	.light {
-		--ink: #fff;
-		--paper: #000;
 	}
 
 	.solid,

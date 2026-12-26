@@ -6,7 +6,7 @@
 	import { nameOf, pick, readBook, write, type Book } from './words';
 
 	const STARTS = ['Alice was', 'The Queen', 'I am', 'Down the'];
-	const LONGEST = 24;
+	const LONGEST = 14;
 
 	let book = $state.raw<Book>();
 	let failed = $state(false);
@@ -133,6 +133,12 @@
 		height: 0.09em;
 		margin-left: 0.08em;
 		background: #000;
+	}
+
+	@media (min-width: 768px) {
+		.sentence {
+			min-height: 2.24em;
+		}
 	}
 
 	.odds {
