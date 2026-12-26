@@ -2,7 +2,6 @@
 
 # Create output directories if they don't exist
 mkdir -p static/images/optimized/{desktop,mobile}
-mkdir -p static/images/optimized/favicon
 
 # Function to convert and optimize images
 optimize_image() {
@@ -25,48 +24,29 @@ for image in static/images/raw/*.png static/images/raw/*.jpg static/images/raw/*
     base_name=$(basename "$base_name" .jpg)
     base_name=$(basename "$base_name" .JPG)
     
-    # Desktop version - 880px width (2x the display size for retina)
-    optimize_image "$image" "static/images/optimized/desktop/${base_name}.webp" 95 880
-    
-    # Mobile version - 750px width (2x the display size for retina)
-    optimize_image "$image" "static/images/optimized/mobile/${base_name}-mobile.webp" 90 750
+    # Project photos show at up to 608px on desktop and 375px on a phone, so these are
+    # 2x for sharp screens. The skyline fills the whole window and needs far more.
+    desktop_width=1280
+    mobile_width=750
+    if [ "$base_name" = "nyc" ]; then
+        desktop_width=2560
+        mobile_width=1280
+    fi
+
+    # Never enlarge a photo past its original width
+    original_width=$(identify -format '%w' "$image")
+    [ "$original_width" -lt "$desktop_width" ] && desktop_width=$original_width
+    [ "$original_width" -lt "$mobile_width" ] && mobile_width=$original_width
+
+    optimize_image "$image" "static/images/optimized/desktop/${base_name}.webp" 82 $desktop_width
+    optimize_image "$image" "static/images/optimized/mobile/${base_name}-mobile.webp" 82 $mobile_width
 
     echo "Processed: $base_name"
 done
 
-# Optimize logo
-if [ -f "static/images/logo.png" ]; then
-    # Desktop logo (160px - 2.5x the display size for high-DPI)
-    optimize_image "static/images/logo.png" "static/images/optimized/desktop/logo.webp" 95 160
-    
-    # Mobile logo (120px)
-    optimize_image "static/images/logo.png" "static/images/optimized/mobile/logo.webp" 90 120
-    
-    echo "Logo optimized"
-fi
-
-# Optimize favicon
-if [ -f "static/favicon.png" ]; then
-    # Standard favicon sizes
-    optimize_image "static/favicon.png" "static/images/optimized/favicon/favicon-16.webp" 95 16
-    optimize_image "static/favicon.png" "static/images/optimized/favicon/favicon-32.webp" 95 32
-    optimize_image "static/favicon.png" "static/images/optimized/favicon/favicon-48.webp" 95 48
-    optimize_image "static/favicon.png" "static/images/optimized/favicon/favicon-192.webp" 95 192
-    optimize_image "static/favicon.png" "static/images/optimized/favicon/favicon-512.webp" 95 512
-    
-    # Also create PNG versions for browsers that don't support WebP
-    # The -alpha on option ensures transparency is preserved
-    convert "static/favicon.png" -resize 16x16 -alpha on "static/images/optimized/favicon/favicon-16.png"
-    convert "static/favicon.png" -resize 32x32 -alpha on "static/images/optimized/favicon/favicon-32.png"
-    convert "static/favicon.png" -resize 48x48 -alpha on "static/images/optimized/favicon/favicon-48.png"
-    convert "static/favicon.png" -resize 192x192 -alpha on "static/images/optimized/favicon/favicon-192.png"
-    convert "static/favicon.png" -resize 512x512 -alpha on "static/images/optimized/favicon/favicon-512.png"
-    
-    echo "Favicon optimized"
-fi
+# The logo and icons are not built here. They are vector files in brand/.
 
 # Print optimization results
 echo "Optimization complete!"
 echo "Desktop images are in: static/images/optimized/desktop/"
 echo "Mobile images are in: static/images/optimized/mobile/"
-echo "Favicon images are in: static/images/optimized/favicon/"

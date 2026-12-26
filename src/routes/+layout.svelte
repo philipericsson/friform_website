@@ -16,6 +16,7 @@
 	let menuEl: HTMLElement | undefined = $state();
 	let mobileMenuOpen = $state(false);
 	let headerHidden = $state(false);
+	let headerSolid = $state(false);
 	let logoCollapsed = $state(false);
 
 	function toggleMobileMenu() {
@@ -25,9 +26,20 @@
 		if (mobileMenuOpen) headerHidden = false;
 	}
 
-	afterNavigate(() => {
+	afterNavigate(({ shallow }) => {
+		// SvelteKit 3 also calls this for shallow routing, which is not a page change
+		if (shallow) return;
 		mobileMenuOpen = false;
+		updateHeaderGround();
 	});
+
+	// The header is clear at the top of a page and over the homepage color art. Past
+	// that it needs a white ground, or the links vanish into the photos behind them.
+	function updateHeaderGround() {
+		const hero = document.querySelector('[data-clear-header]');
+		const clearUntil = hero ? hero.getBoundingClientRect().bottom : -window.scrollY;
+		headerSolid = clearUntil < (headerEl?.offsetHeight ?? 0) && window.scrollY > 0;
+	}
 
 	// Match on a normalised path: a trailing slash or a direct .html hit would
 	// otherwise silently drop the current-page marker.
@@ -116,6 +128,7 @@
 
 		function handleScroll() {
 			const currentScrollY = window.scrollY;
+			updateHeaderGround();
 
 			if (mobileMenuOpen) {
 				lastScrollY = currentScrollY;
@@ -163,7 +176,7 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <div class="min-h-screen bg-light text-dark">
-  <header bind:this={headerEl} class="fixed top-0 left-0 w-full z-50 header-slide" class:header-hidden={headerHidden}>
+  <header bind:this={headerEl} class="fixed top-0 left-0 w-full z-50 header-slide" class:header-hidden={headerHidden} class:header-solid={headerSolid}>
     <div class="container mx-auto py-2 px-4">
       <nav class="flex items-center justify-between">
         <!-- Desktop navigation: one group on the left, the logo alone on the right -->
@@ -201,11 +214,8 @@
         <!-- Logo sits at the right edge at every breakpoint -->
         <div class="flex justify-end">
           <a href="/" class="flex items-center cursor-pointer" aria-label="Friform home">
-            <picture>
-              <source srcset="/images/optimized/mobile/logo.webp" media="(max-width: 767px)" type="image/webp">
-              <source srcset="/images/optimized/desktop/logo.webp" media="(min-width: 768px)" type="image/webp">
-              <img src="/images/logo.png" alt="" class="h-12 w-auto shrink-0" />
-            </picture>
+            <!-- Line version of the stool: the engraving's fine lines blur below 96px -->
+            <img src="/brand/stool-line.svg" alt="" width="41" height="48" class="h-12 w-auto shrink-0" />
             <span class="logo-wordmark text-2xl font-bold tracking-tight" class:logo-wordmark-collapsed={logoCollapsed && !mobileMenuOpen}>FRIFORM</span>
           </a>
         </div>
@@ -354,7 +364,12 @@
 
   .header-slide {
     transform: translateY(0);
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, background-color 0.2s ease;
+  }
+
+  .header-solid {
+    background-color: #ffffff;
+    box-shadow: 0 0.0625rem 0 rgba(34, 34, 34, 0.15);
   }
 
   .header-hidden {

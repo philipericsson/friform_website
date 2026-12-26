@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import Seo from '#lib/Seo.svelte';
 
   /** @type {import('./$types').PageData} */
   export let data;
@@ -24,7 +25,6 @@
     const submitButton = document.querySelector('button[type="submit"]') as HTMLButtonElement;
     if (submitButton) {
       submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
-      submitButton.classList.add('hover:bg-opacity-90');
     }
   };
   
@@ -35,7 +35,6 @@
     const submitButton = document.querySelector('button[type="submit"]') as HTMLButtonElement;
     if (submitButton) {
       submitButton.classList.add('opacity-50', 'cursor-not-allowed');
-      submitButton.classList.remove('hover:bg-opacity-90');
     }
   };
   
@@ -200,9 +199,13 @@
   }
 </script>
 
+<Seo
+  title="Contact | FRIFORM"
+  description="Get in touch with Friform, a technology studio based in NYC"
+  path="/contact"
+/>
+
 <svelte:head>
-  <title>Contact | FRIFORM</title>
-  <meta name="description" content="Get in touch with Friform, a technology studio based in NYC">
   <style>
     /* Custom styling for reCAPTCHA to make it look better */
     .grecaptcha-badge { 
@@ -211,9 +214,7 @@
     
     /* Remove default reCAPTCHA border and make it blend better */
     #recaptcha-container iframe {
-      border-radius: 4px;
       overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
     
     /* Remove extra padding from reCAPTCHA */
@@ -233,7 +234,7 @@
 <div class="hero-nyc min-h-[50svh] flex items-center relative overflow-hidden">
   <div class="hero-nyc-overlay absolute inset-0"></div>
   <div class="container mx-auto px-4 relative">
-    <h1 class="text-[clamp(2rem,9.16vw,3.75rem)] md:text-6xl lg:text-7xl leading-[1.11] md:leading-[1.06] lg:leading-[1.06] tracking-[-0.02em] font-bold text-white">
+    <h1 class="display text-white">
       BUILT IN<br />
       NEW YORK.
     </h1>
@@ -242,7 +243,7 @@
 
 <section class="bg-light py-24 md:py-32">
   <div class="container mx-auto px-4">
-    <div class="max-w-6xl mx-auto flex flex-col gap-12 md:flex-row md:items-center md:gap-16">
+    <div class="flex flex-col gap-12 md:flex-row md:items-center md:gap-16">
       <div class="md:flex-1">
         <p class="section-label">The name</p>
 
@@ -257,16 +258,14 @@
       </div>
 
       <div class="shrink-0 md:order-first md:w-[38%] lg:w-[36%]">
-        <picture>
-          <source srcset="/images/optimized/mobile/stool-mobile.webp" media="(max-width: 767px)" type="image/webp">
-          <source srcset="/images/optimized/desktop/stool.webp" media="(min-width: 768px)" type="image/webp">
-          <img
-            src="/images/optimized/desktop/stool.webp"
-            alt="Line drawing of Alvar Aalto's three-legged Stool 60, the object the Friform logo is drawn from"
-            class="mx-auto w-full max-w-[15rem] md:max-w-none"
-            loading="lazy"
-          />
-        </picture>
+        <img
+          src="/brand/stool-engraving.svg"
+          alt="Line drawing of Alvar Aalto's three-legged Stool 60, the object the Friform logo is drawn from"
+          width="1035"
+          height="1215"
+          class="mx-auto h-auto w-full max-w-[15rem] md:max-w-none"
+          loading="lazy"
+        />
       </div>
     </div>
   </div>
@@ -274,15 +273,15 @@
 
 <section class="bg-gray py-24 md:py-32">
   <div class="container mx-auto px-4">
-    <div class="max-w-4xl mx-auto">
-      <h2 class="text-[clamp(1.875rem,8vw,3.25rem)] md:text-5xl lg:text-6xl leading-[1.08] md:leading-[1.04] tracking-[-0.02em] font-bold mb-12">
+    <div class="grid gap-12 md:grid-cols-[38%_minmax(0,1fr)] md:gap-16 lg:grid-cols-[36%_minmax(0,1fr)]">
+      <h2 class="heading">
         SAY<br />
         HELLO.
       </h2>
 
-      <div class="form-shell">
+      <div>
           {#if formSubmitResult?.success}
-            <div class="bg-dark text-light px-6 py-4 animate-slideDown">
+            <div class="bg-dark text-light px-6 py-4 animate-slideDown" role="status">
               <p class="font-medium text-lg">Message sent. We'll be in touch.</p>
             </div>
           {:else}
@@ -444,7 +443,7 @@
               </div>
 
               {#if formSubmitResult?.error}
-                <div class="bg-red-50 border border-red-300 text-red-800 px-6 py-4 rounded-md">
+                <div class="notice" role="alert">
                   <p class="font-medium">{formSubmitResult.error}</p>
                 </div>
               {/if}
@@ -454,17 +453,17 @@
                   <!-- Container for explicit reCAPTCHA rendering without border or label -->
                   <div id="recaptcha-container" class="inline-block"></div>
                 {:else if recaptchaLoadTimedOut}
-                  <div class="bg-red-50 border border-red-300 text-red-800 px-4 py-3 rounded-md text-sm max-w-sm">
+                  <div class="notice" role="alert">
                     Verification failed to load. This is usually caused by an ad blocker or privacy extension. Please disable it for this site and reload the page.
                   </div>
                 {:else}
-                  <div class="p-2 bg-light border border-dark/10 text-sm text-dark/50 animate-pulse">Loading verification...</div>
+                  <div class="p-2 bg-light border border-dark/10 text-sm text-dark/70">Loading verification...</div>
                 {/if}
               </div>
               
               <button 
                 type="submit" 
-                class="bg-dark text-white px-6 py-3 transition-opacity duration-200 {submitDisabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-opacity-90'}"
+                class="button button-primary {submitDisabled ? 'opacity-50 cursor-not-allowed' : ''}"
                 disabled={submitDisabled}
               >
                 Send Message
@@ -557,23 +556,28 @@
     margin-top: 1.5rem;
   }
 
-  /* The form keeps a comfortable single-column measure inside the wider band,
-     left-aligned under the heading rather than centred. */
-  .form-shell {
-    max-width: 32rem;
-  }
-
   .form-field {
     width: 100%;
     padding: 0.75rem;
     background: #ffffff;
-    border: 0.0625rem solid rgba(34, 34, 34, 0.15);
-    transition: border-color 0.15s ease;
+    /* 5.9:1 on white. The old 15% ink was 1.4:1, under the 3:1 minimum for controls. */
+    border: 0.0625rem solid #646464;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
 
+  /* The border thickens as well as darkening: gray to ink on a 1px line alone is too subtle to see */
   .form-field:focus {
     outline: none;
     border-color: #222222;
+    box-shadow: 0 0 0 0.0625rem #222222;
+  }
+
+  /* Problems are told apart by a heavy ink edge, not by a color outside the palette */
+  .notice {
+    padding: 1rem 1.25rem;
+    background: #ffffff;
+    border: 0.125rem solid #222222;
+    font-weight: 500;
   }
 
   .hero-nyc {
