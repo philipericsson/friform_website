@@ -66,7 +66,7 @@
             </a>
           </p>
         </div>
-        <div>
+        <div class="group relative">
           <picture class="block aspect-video mb-4">
             <source srcset="/images/optimized/mobile/cocktail-mobile.webp" media="(max-width: 767px)" type="image/webp">
             <source srcset="/images/optimized/desktop/cocktail.webp" media="(min-width: 768px)" type="image/webp">
@@ -74,6 +74,12 @@
           </picture>
           <h3 class="text-xl font-bold mb-2">LLM Finetuning</h3>
           <p>Fine-tuned an open-source LLM on a custom-built dataset to create a domain-specific model purpose-built for generating song lyrics.</p>
+          <p class="mt-3">
+            <a href="/work/llm-finetuning" class="font-bold after:absolute after:inset-0">
+              <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See the project</span>
+              <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-1 group-focus-within:translate-x-1 motion-reduce:transition-none">→</span>
+            </a>
+          </p>
         </div>
       </div>
       
