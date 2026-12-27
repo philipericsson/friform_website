@@ -2,10 +2,10 @@
 	import { resolve } from '$app/paths';
 	import type { Snippet } from 'svelte';
 	import Seo from '#lib/Seo.svelte';
-	import BlackBox from '#lib/finetuning/BlackBox.svelte';
 	import Compare from '#lib/finetuning/Compare.svelte';
 	import NextWord from '#lib/finetuning/NextWord.svelte';
 	import Records from '#lib/finetuning/Records.svelte';
+	import Strings from '#lib/finetuning/Strings.svelte';
 
 	const parts = [
 		{
@@ -50,7 +50,7 @@
 	</div>
 {/snippet}
 
-<BlackBox />
+<Strings />
 
 <section class="bg-gray">
 	<div class="container mx-auto px-4 pt-16 pb-16 md:pt-24 md:pb-28 grid md:grid-cols-2 gap-x-8 gap-y-6">
