@@ -21,8 +21,8 @@
 			text: 'A learning rate of 0.00002 kept every nudge small, so the new habit did not wipe out the English underneath.'
 		},
 		{
-			name: 'Under seven minutes',
-			text: 'The final training run took 6 minutes and 43 seconds, using Hugging Face’s Transformers library.'
+			name: 'Trained on a MacBook Pro',
+			text: 'People expect LLM work to need a room full of Nvidia GPUs. With a small model and a carefully prepared dataset, a laptop was enough, running Hugging Face’s Transformers library.'
 		},
 		{
 			name: 'What it picked up',
@@ -122,7 +122,7 @@
 <section class="bg-gray">
 	{#snippet build()}
 		<p>
-			A small open-source model, a dataset made for the job, and a few minutes of training. The same
+			A small open-source model, a dataset made for the job, and a laptop. The same
 			recipe can teach a model the style of contracts, product copy or support replies.
 		</p>
 	{/snippet}
@@ -139,8 +139,7 @@
 
 <div class="container mx-auto px-4 py-10 flex flex-col md:flex-row md:items-baseline md:justify-between gap-4">
 	<p class="max-w-prose text-pretty">
-		The small model is a word counter built for this page. The before and after replies come from the
-		original research project at Cornell University in 2023.
+		From a research project at Cornell University in 2023.
 	</p>
 	<!-- The Work page lives at /work/, and resolve() has no form with the trailing slash -->
 	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
