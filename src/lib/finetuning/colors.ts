@@ -8,7 +8,7 @@ export const RED = '#EE4A22';
 export const GENRES: Record<string, [string, string, string]> = {
 	'Hip-hop': [ORANGE, RED, '#fff'],
 	Alternative: [SKY, '#2F5BD8', '#fff'],
-	Rock: [RED, PINK, '#fff'],
+	Rock: [RED, '#7E1F14', '#fff'],
 	'R&B and soul': ['#7A5AC8', '#D9CCF5', '#fff'],
 	Pop: ['#FFD84D', ORANGE, '#fff'],
 	Country: ['#C98A4B', '#F3D9B8', '#fff'],

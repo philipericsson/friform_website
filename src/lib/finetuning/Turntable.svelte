@@ -4,6 +4,7 @@
 	// the needle drops and the record turns.
 	import { tick, untrack } from 'svelte';
 	import Disc from './Disc.svelte';
+	import Shine from './Shine.svelte';
 
 	type Props = {
 		index: number;
@@ -158,7 +159,8 @@
 <div class="player" aria-hidden="true" {@attach whenSeen}>
 	{#each out as i (i)}
 		<div class="record" {@attach keep(i)}>
-			<div class={['turn', { turning: turning && i === index }]}><Disc index={i} /></div>
+			<div class={['turn', { turning: turning && i === index }]}><Disc index={i} large /></div>
+			<Shine />
 		</div>
 	{/each}
 	<svg viewBox="0 0 116 100">

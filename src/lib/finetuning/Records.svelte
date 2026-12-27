@@ -2,6 +2,7 @@
 	// The dataset as a shelf of records. Choose a sleeve and its record goes on the player.
 	import Disc from './Disc.svelte';
 	import Pill from './Pill.svelte';
+	import Shine from './Shine.svelte';
 	import Sleeve from './Sleeve.svelte';
 	import Turntable from './Turntable.svelte';
 	import { PINK } from './colors';
@@ -53,7 +54,7 @@
 						onclick={() => choose(i)}
 					>
 						<span class="cover"><Sleeve index={i} /></span>
-						{#if !out.includes(i)}<span class="disc"><Disc index={i} /></span>{/if}
+						{#if !out.includes(i)}<span class="disc"><Disc index={i} /><Shine /></span>{/if}
 					</button>
 				{/each}
 			</div>
@@ -104,6 +105,7 @@
 		z-index: 1;
 		display: block;
 		width: 83%;
+		box-shadow: 2px 0 3px rgb(0 0 0 / 0.22);
 	}
 
 	.disc {

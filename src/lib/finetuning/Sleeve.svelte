@@ -26,7 +26,7 @@
 	<rect width="100" height="100" fill={cover.ground} />
 	<g transform="rotate({cover.turn} 50 50)" fill={art}>
 		{#if cover.kind === 0}
-			<path d="M50 14a36 36 0 0 1 0 72z" /><path d="M50 26a24 24 0 0 0 0 48z" />
+			<path d="M49.6 14H50a36 36 0 0 1 0 72h-.4z" /><path d="M50 26a24 24 0 0 0 0 48z" />
 		{:else if cover.kind === 1}
 			<path d="M0 0H100L0 100z" /><circle cx="68" cy="68" r="14" />
 		{:else if cover.kind === 2}
@@ -40,7 +40,6 @@
 			<path d="M50 0v50H0a50 50 0 0 1 50-50zM100 50v50H50a50 50 0 0 1 50-50z" />
 		{/if}
 	</g>
-	<rect x=".75" y=".75" width="98.5" height="98.5" fill="none" stroke="#000" stroke-width="1.5" />
 </svg>
 
 <style>
