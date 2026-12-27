@@ -5,7 +5,7 @@ export type Song = { title: string; artist: string; group: string; genre: string
 export const SONGS: Song[] = [
 	{
 		title: 'Hotel California',
-		artist: 'The Eagles',
+		artist: 'Eagles',
 		group: 'Rock',
 		genre: 'Rock',
 		note: 'The song that started the project. Could a language model riff on its opening lines?'

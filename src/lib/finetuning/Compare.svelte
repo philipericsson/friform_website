@@ -45,7 +45,7 @@
 {#snippet side(title: string, when: 'before' | 'after')}
 	<div class="side {when}">
 		<h3>{title}</h3>
-		<h4>Estimated odds for the first word</h4>
+		<h4>Estimated odds for {reply.about ?? 'the first word'}</h4>
 		<ul>
 			{#each reply.odds as chance, i (i)}
 				<li class={{ picked: i === reply.picked[when] }} style:--share={chance[when] / 40}>
@@ -56,7 +56,7 @@
 			{/each}
 		</ul>
 		<h4>What it wrote</h4>
-		<p><span class="opening">{reply.given ? `[${reply.given}] ` : reply.opening}</span>{words(reply[when], shown)}</p>
+		<p><span class="opening">{reply.given ? `[${reply.given}]${/^\w/.test(reply[when]) ? ' ' : ''}` : reply.opening}</span>{words(reply[when], shown)}</p>
 	</div>
 {/snippet}
 

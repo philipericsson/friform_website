@@ -89,9 +89,8 @@
 			picked for variety, from reggae to country to drill.
 		</p>
 		<p>
-			That sounds like very little. But Pythia already knew English, from an estimated
-			<a href="https://github.com/EleutherAI/pythia" class="underline underline-offset-4">200 billion words</a>
-			of earlier training. The songs only had to teach it a style.
+			That sounds like very little. But Pythia already knew English, from <a href="https://github.com/EleutherAI/pythia" class="underline underline-offset-4">300 billion tokens</a>,
+			or pieces of words, of earlier training. The songs only had to teach it a style.
 		</p>
 		<p>
 			Flip through them. The lyrics belong to their writers, so you will find the songs here and not the
