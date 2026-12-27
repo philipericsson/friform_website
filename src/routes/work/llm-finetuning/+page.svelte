@@ -7,6 +7,25 @@
 	import Records from '#lib/finetuning/Records.svelte';
 	import Strings from '#lib/finetuning/Strings.svelte';
 
+	// The question the research project asked, answered one part at a time
+	const verdicts = [
+		{
+			name: 'Rhythm',
+			answer: 'Mostly, yes.',
+			text: 'Its lines got short and started with capitals, like a lyric. Given reggae humming, it kept a steadier beat than the untouched model.'
+		},
+		{
+			name: 'Creativity',
+			answer: 'Something like it.',
+			text: 'Given the start of Hotel California, it wrote new lines that are not in the song. Given 99 Problems, a song it never saw, it still answered with a lyric.'
+		},
+		{
+			name: 'Deeper meaning',
+			answer: 'Not yet.',
+			text: 'Lyrics lean on what they leave unsaid: North Long Beach in Norf Norf, a teen magazine in Juicy, the story under the list of cities in Lost. The model sees rare words, not what they stand for.'
+		}
+	];
+
 	const parts = [
 		{
 			name: '410 million numbers',
@@ -37,7 +56,7 @@
 
 <Seo
 	title="LLM Finetuning | FRIFORM"
-	description="An open-source language model, finetuned on a custom dataset of 29 songs to write lyrics. Take it apart and see how it works."
+	description="Is rhythm, creativity and a sense of deeper meaning uniquely human? An open-source language model, finetuned on 29 songs to write lyrics, taken apart so you can judge."
 	path="/work/llm-finetuning"
 />
 
@@ -57,11 +76,12 @@
 		<h1 class="display">LLM<br />FINETUNING.</h1>
 		<div>
 			<p class="text-2xl md:text-[2rem] leading-snug md:leading-[1.31] font-semibold tracking-[-0.02em] text-balance">
-				An open-source language model, taught to write song lyrics.
+				Is rhythm, creativity and a sense of deeper meaning uniquely human?
 			</p>
 			<p class="mt-6 text-pretty text-lg md:text-xl leading-relaxed md:leading-relaxed">
-				Language models are often called black boxes. This page opens one. Play with each part, then see
-				what a custom dataset of 29 songs did to Pythia, a model with 410 million numbers inside.
+				To find out, Pythia, an open-source language model with 410 million numbers inside, was taught
+				to write song lyrics from a custom dataset of 29 songs. Language models are often called black
+				boxes. This page opens one, so you can play with each part and judge for yourself.
 			</p>
 		</div>
 	</div>
@@ -117,6 +137,38 @@
 	{/snippet}
 	{@render story('Same opening, different ending', compare)}
 	<Compare />
+</section>
+
+<section>
+	{#snippet creative()}
+		<p>
+			The project set out to ask whether rhythm, creativity and a sense of deeper meaning are uniquely
+			human. Measured against those three, the finetuned model got further on some than others.
+		</p>
+	{/snippet}
+	{@render story('So, is it creative?', creative)}
+	<div class="container mx-auto px-4 grid md:grid-cols-3 gap-x-8 gap-y-10">
+		{#each verdicts as verdict (verdict.name)}
+			<div class="border-t-2 border-dark pt-5">
+				<h3 class="text-2xl font-bold tracking-[-0.02em] leading-tight">{verdict.name}</h3>
+				<p class="text-2xl font-bold tracking-[-0.02em] leading-tight mb-3 opacity-60">{verdict.answer}</p>
+				<p class="text-lg leading-relaxed text-pretty">{verdict.text}</p>
+			</div>
+		{/each}
+	</div>
+	<div class="container mx-auto px-4 py-16 md:py-28 grid md:grid-cols-2 gap-x-8 gap-y-6">
+		<div class="md:col-start-2 space-y-5 text-lg md:text-xl leading-relaxed md:leading-relaxed text-pretty">
+			<p>
+				The paper leaves the question open. Part of what draws people to art is that it is a matter of
+				interpretation, and art comes from unlikely places: euphoria, misery, monotony, and perhaps even
+				statistical models inside an aluminum box.
+			</p>
+			<blockquote class="text-2xl md:text-[2rem] leading-snug md:leading-[1.31] font-semibold tracking-[-0.02em] text-balance">
+				“The question is not what you look at, but what you see.”
+				<footer class="mt-3 text-lg md:text-xl font-normal tracking-normal">Henry David Thoreau</footer>
+			</blockquote>
+		</div>
+	</div>
 </section>
 
 <section class="bg-gray">
