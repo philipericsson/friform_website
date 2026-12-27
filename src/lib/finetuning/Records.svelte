@@ -1,7 +1,8 @@
 <script lang="ts">
-	// The dataset as a crate of records to flip through
+	// The dataset as a shelf of records. Choose a sleeve and its record goes on the player.
 	import Disc from './Disc.svelte';
 	import Pill from './Pill.svelte';
+	import Sleeve from './Sleeve.svelte';
 	import Turntable from './Turntable.svelte';
 	import { PINK } from './colors';
 	import { SONGS } from './songs';
@@ -11,6 +12,8 @@
 
 	let group = $state<string>();
 	let current = $state(0);
+	let out = $state<number[]>([]);
+	let shelf: HTMLDivElement;
 	const song = $derived(SONGS[current]);
 
 	function filter(next?: string) {
@@ -35,20 +38,23 @@
 
 		<div class="crate">
 			<div class="playing" aria-live="polite">
-				<Turntable index={current} />
+				<Turntable index={current} bind:out sleeve={(i) => shelf.children[i].firstElementChild as HTMLElement} />
 				<h3>{song.title}</h3>
 				<p>{song.artist}</p>
 				<p class="note"><b>{song.genre}.</b> {song.note ?? ''}</p>
 			</div>
-			<div class="discs">
+			<div class="shelf" bind:this={shelf}>
 				{#each SONGS as { title, artist, group: own }, i (title)}
 					<button
 						type="button"
 						aria-label="{title}, {artist}"
 						aria-pressed={i === current}
 						class={{ dim: group && own !== group }}
-						onclick={() => choose(i)}><Disc index={i} /></button
+						onclick={() => choose(i)}
 					>
+						<span class="cover"><Sleeve index={i} /></span>
+						{#if !out.includes(i)}<span class="disc"><Disc index={i} /></span>{/if}
+					</button>
 				{/each}
 			</div>
 		</div>
@@ -80,24 +86,40 @@
 		margin-top: 0.75rem;
 	}
 
-	.discs {
+	.shelf {
 		display: grid;
-		grid-template-columns: repeat(6, 1fr);
+		grid-template-columns: repeat(5, 1fr);
 		align-content: start;
-		gap: clamp(0.5rem, 1.2vw, 1rem);
+		gap: 0.875rem 0.5rem;
 	}
 
+	/* The cover leaves room for the record to peek out on the right */
 	button {
-		aspect-ratio: 1;
-		border-radius: 50%;
-		transition:
-			transform 0.25s,
-			opacity 0.25s;
+		position: relative;
+		transition: opacity 0.25s;
 	}
 
-	button[aria-pressed='true'],
+	.cover {
+		position: relative;
+		z-index: 1;
+		display: block;
+		width: 83%;
+	}
+
+	.disc {
+		position: absolute;
+		top: 4%;
+		left: 23.24%;
+		width: 76.36%;
+		transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
 	button:focus-visible {
 		outline: none;
+	}
+
+	button:focus-visible .cover,
+	button[aria-pressed='true'] .cover {
 		box-shadow:
 			0 0 0 3px var(--pink),
 			0 0 0 6px #000;
@@ -108,12 +130,17 @@
 	}
 
 	@media (hover: hover) {
-		button:hover {
-			transform: scale(1.07) rotate(24deg);
+		button:hover .disc {
+			transform: translateX(14%);
 		}
 	}
 
 	@media (min-width: 768px) {
+		.shelf {
+			grid-template-columns: repeat(6, 1fr);
+			gap: clamp(0.875rem, 1.6vw, 1.375rem) clamp(0.5rem, 1vw, 0.75rem);
+		}
+
 		.crate {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			gap: clamp(1.75rem, 5vw, 4.5rem);
@@ -127,7 +154,8 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		button {
+		button,
+		.disc {
 			transition: none;
 		}
 	}

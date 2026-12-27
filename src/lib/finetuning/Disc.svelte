@@ -1,24 +1,14 @@
 <script lang="ts">
 	// A record with its own rings, always the same for the same song
-	import { ORANGE, PINK, RED, SKY } from './colors';
+	import { GENRES } from './colors';
 	import { SONGS } from './songs';
-
-	const GROUPS: Record<string, [string, string, string]> = {
-		'Hip-hop': [ORANGE, RED, '#fff'],
-		Alternative: [SKY, '#2F5BD8', '#fff'],
-		Rock: [RED, PINK, '#fff'],
-		'R&B and soul': ['#7A5AC8', '#D9CCF5', '#fff'],
-		Pop: ['#FFD84D', ORANGE, '#fff'],
-		Country: ['#C98A4B', '#F3D9B8', '#fff'],
-		Reggae: ['#1FA06A', '#FFD84D', RED]
-	};
 
 	const GROOVES = Array.from({ length: 13 }, (_, i) => 20 + i * 2.2);
 
 	let { index }: { index: number } = $props();
 
 	const record = $derived.by(() => {
-		const [main, second, third] = GROUPS[SONGS[index].group];
+		const [main, second, third] = GENRES[SONGS[index].group];
 		let seed = index * 7919 + 13;
 		const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 		const colors = [main, second, main, third];
