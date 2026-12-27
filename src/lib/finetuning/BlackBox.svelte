@@ -1,5 +1,5 @@
 <script lang="ts">
-	// A black box marked LLM. It comes apart into strings over a record, and the
+	// A black box marked LLM. It comes apart by itself into strings over a record, and the
 	// strings can be plucked with a cursor or a finger.
 	import { untrack } from 'svelte';
 	import { ORANGE, PINK, RED, SKY } from './colors';
@@ -20,7 +20,6 @@
 	let open = $state(false);
 	let sound = $state(false);
 	let audio: AudioContext | undefined;
-	let wake = () => {};
 
 	function toggleSound() {
 		sound = !sound;
@@ -146,11 +145,10 @@
 				});
 				moving = true;
 			}
-			if (!open) strummed = false;
 			request = moving && visible ? requestAnimationFrame(draw) : 0;
 		}
 
-		wake = () => {
+		const wake = () => {
 			if (request || !visible) return;
 			last = performance.now();
 			request = requestAnimationFrame(draw);
@@ -188,17 +186,10 @@
 			if (progress === 1) pluck(Math.floor((pointer! / canvas.clientWidth) * strings.length), 16);
 		}
 		const leave = () => (pointer = undefined);
-		const click = () => {
-			if (!open) {
-				open = true;
-				wake();
-			}
-		};
 
 		canvas.addEventListener('pointermove', move);
 		canvas.addEventListener('pointerdown', press);
 		canvas.addEventListener('pointerleave', leave);
-		canvas.addEventListener('click', click);
 
 		const onscreen = new IntersectionObserver((entries) => {
 			visible = entries[entries.length - 1].isIntersecting;
@@ -211,7 +202,14 @@
 			cover = undefined;
 			wake();
 		});
-		const opening = setTimeout(click, reduced ? 0 : 1500);
+		// The box opens once, by itself
+		const opening = setTimeout(
+			() => {
+				open = true;
+				wake();
+			},
+			reduced ? 0 : 1500
+		);
 
 		return () => {
 			clearTimeout(opening);
@@ -221,7 +219,6 @@
 			canvas.removeEventListener('pointermove', move);
 			canvas.removeEventListener('pointerdown', press);
 			canvas.removeEventListener('pointerleave', leave);
-			canvas.removeEventListener('click', click);
 			audio?.close();
 			audio = undefined;
 		};
@@ -231,13 +228,6 @@
 <section class="hero" aria-label="A black box that opens into strings">
 	<canvas {@attach (canvas) => untrack(() => box(canvas))}></canvas>
 	<div class="buttons container mx-auto px-4">
-		<button
-			type="button"
-			onclick={() => {
-				open = !open;
-				wake();
-			}}>{open ? 'Close the box' : 'Open the box'}</button
-		>
 		{#if open}
 			<!-- The label stays the same: aria-pressed says whether sound is on -->
 			<button type="button" class="sound" aria-pressed={sound} onclick={toggleSound}>
