@@ -1,6 +1,5 @@
 <script lang="ts">
-	// A black box marked LLM. It comes apart by itself into strings over a record, and the
-	// strings can be plucked with a cursor or a finger.
+	// Strings over a record. They can be plucked with a cursor or a finger.
 	import { untrack } from 'svelte';
 	import { ORANGE, PINK, RED, SKY } from './colors';
 
@@ -15,9 +14,7 @@
 		[0.045, '#000']
 	];
 	const NOTES = [0, 3, 5, 7, 10];
-	const smooth = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
 
-	let open = $state(false);
 	let sound = $state(false);
 	let played = $state(false);
 	let audio: AudioContext | undefined;
@@ -50,32 +47,16 @@
 		source.start();
 	}
 
-	function box(canvas: HTMLCanvasElement) {
+	function instrument(canvas: HTMLCanvasElement) {
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const g = canvas.getContext('2d')!;
-		let progress = 0;
+		// A wave runs across the strings on arrival, to show that they move
+		let strum = !reduced;
 		let strings: Str[] = [];
-		let cover: HTMLCanvasElement | undefined;
 		let visible = false;
-		let strummed = false;
 		let request = 0;
 		let last = 0;
 		let pointer: number | undefined;
-
-		function paintCover(width: number, height: number) {
-			cover = document.createElement('canvas');
-			cover.width = Math.round(width);
-			cover.height = Math.round(height);
-			const c = cover.getContext('2d')!;
-			const size = Math.min(width * 0.4, height * 0.72);
-			c.fillRect(0, 0, width, height);
-			c.fillStyle = '#fff';
-			c.textAlign = 'center';
-			c.textBaseline = 'middle';
-			c.font = `800 ${size}px Inter, sans-serif`;
-			c.letterSpacing = `${-size * 0.045}px`;
-			c.fillText('LLM', width / 2, height / 2);
-		}
 
 		function draw(now: number) {
 			const dt = Math.min(0.05, (now - last) / 1000);
@@ -90,31 +71,28 @@
 			g.setTransform(ratio, 0, 0, ratio, 0, 0);
 
 			const count = width < 700 ? 21 : 45;
-			if (strings.length !== count)
-				strings = Array.from({ length: count }, () => ({ a: 0, t: 0, heard: 0 }));
-			if (!cover || cover.width !== Math.round(width) || cover.height !== Math.round(height))
-				paintCover(width, height);
-
-			const goal = open ? 1 : 0;
-			progress += Math.sign(goal - progress) * Math.min(Math.abs(goal - progress), dt / 1.9);
-			if (reduced) progress = goal;
-			let moving = progress !== goal;
+			if (strings.length !== count) {
+				strings = Array.from({ length: count }, (_, i) => ({
+					a: strum ? 9 : 0,
+					t: strum ? -0.5 - i * 0.022 : 0,
+					heard: 0
+				}));
+				strum = false;
+			}
+			let moving = false;
 
 			g.fillStyle = SKY;
 			g.fillRect(0, 0, width, height);
 			const radius = Math.min(width * 0.44, height * 0.46);
-			RINGS.forEach(([size, color], i) => {
+			RINGS.forEach(([size, color]) => {
 				g.fillStyle = color;
 				g.beginPath();
-				const grow = 0.72 + 0.28 * smooth(progress * 1.7 - 0.12 * i);
-				g.arc(width / 2, height / 2, radius * size * grow, 0, 7);
+				g.arc(width / 2, height / 2, radius * size, 0, 7);
 				g.fill();
 			});
 
 			const gap = width / count;
 			strings.forEach((string, i) => {
-				const fromMiddle = Math.abs(i + 0.5 - count / 2) / (count / 2);
-				const thin = smooth(progress * 1.55 - fromMiddle * 0.55);
 				const x = (i + 0.5) * gap;
 				const thick = 1.6 + 3.2 * (1 - i / count);
 				string.t += dt;
@@ -123,29 +101,14 @@
 				if (string.t >= 0 && Math.abs(swing) < 0.25) string.a = 0;
 				else moving = true;
 
-				if (thin < 0.999) {
-					const slat = (gap + 1) * (1 - thin) + thick * thin;
-					const left = Math.max(0, x - slat / 2);
-					g.drawImage(cover!, left, 0, slat, cover!.height, left, 0, slat, height);
-				} else {
-					const bend = swing * Math.cos(string.t * (34 + i * 0.5));
-					g.lineWidth = thick;
-					g.beginPath();
-					g.moveTo(x, -2);
-					g.quadraticCurveTo(x + bend * 2, height / 2, x, height + 2);
-					g.stroke();
-				}
+				const bend = swing * Math.cos(string.t * (34 + i * 0.5));
+				g.lineWidth = thick;
+				g.beginPath();
+				g.moveTo(x, -2);
+				g.quadraticCurveTo(x + bend * 2, height / 2, x, height + 2);
+				g.stroke();
 			});
 
-			// Once open, a wave runs across the strings to show that they move
-			if (progress === 1 && !strummed && !reduced) {
-				strummed = true;
-				strings.forEach((string, i) => {
-					string.a = 9;
-					string.t = -i * 0.022;
-				});
-				moving = true;
-			}
 			request = moving && visible ? requestAnimationFrame(draw) : 0;
 		}
 
@@ -172,7 +135,7 @@
 		function move(event: PointerEvent) {
 			const bounds = canvas.getBoundingClientRect();
 			const x = event.clientX - bounds.left;
-			if (progress === 1 && pointer !== undefined) {
+			if (pointer !== undefined) {
 				const [from, to] = pointer < x ? [pointer, x] : [x, pointer];
 				const speed = x - pointer;
 				strings.forEach((_, i) => {
@@ -185,7 +148,7 @@
 		function press(event: PointerEvent) {
 			pointer = undefined;
 			move(event);
-			if (progress === 1) pluck(Math.floor((pointer! / canvas.clientWidth) * strings.length), 16);
+			pluck(Math.floor((pointer! / canvas.clientWidth) * strings.length), 16);
 		}
 		const leave = () => (pointer = undefined);
 
@@ -200,21 +163,8 @@
 		onscreen.observe(canvas);
 		const resized = new ResizeObserver(() => wake());
 		resized.observe(canvas);
-		document.fonts.load('800 100px Inter').then(() => {
-			cover = undefined;
-			wake();
-		});
-		// The box opens once, by itself
-		const opening = setTimeout(
-			() => {
-				open = true;
-				wake();
-			},
-			reduced ? 0 : 1500
-		);
 
 		return () => {
-			clearTimeout(opening);
 			cancelAnimationFrame(request);
 			onscreen.disconnect();
 			resized.disconnect();
@@ -227,24 +177,22 @@
 	}
 </script>
 
-<section class="hero" aria-label="A black box that opens into strings">
-	<canvas {@attach (canvas) => untrack(() => box(canvas))}></canvas>
+<section class="hero" style:--sky={SKY} aria-label="Strings over a record">
+	<canvas {@attach (canvas) => untrack(() => instrument(canvas))}></canvas>
 	<div class="buttons container mx-auto px-4">
-		{#if open}
-			<!-- The label stays the same: aria-pressed says whether sound is on -->
-			<button type="button" class="sound" aria-pressed={sound} onclick={toggleSound}>
-				<svg viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" stroke="none" />
-					{#if sound}
-						<path d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" />
-					{:else}
-						<path d="M17 9.5l5 5M22 9.5l-5 5" />
-					{/if}
-				</svg>
-				Sound
-			</button>
-			{#if !played}<p>Strum the strings</p>{/if}
-		{/if}
+		<!-- The label stays the same: aria-pressed says whether sound is on -->
+		<button type="button" class="sound" aria-pressed={sound} onclick={toggleSound}>
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" stroke="none" />
+				{#if sound}
+					<path d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" />
+				{:else}
+					<path d="M17 9.5l5 5M22 9.5l-5 5" />
+				{/if}
+			</svg>
+			Sound
+		</button>
+		{#if !played}<p>Strum the strings</p>{/if}
 	</div>
 </section>
 
@@ -253,7 +201,7 @@
 		position: relative;
 		height: clamp(440px, calc(100svh - var(--header-h)), 820px);
 		overflow: hidden;
-		background: #000;
+		background: var(--sky);
 	}
 
 	canvas {
