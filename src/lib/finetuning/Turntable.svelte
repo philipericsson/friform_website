@@ -1,14 +1,14 @@
 <script lang="ts">
-	// A record player. A new record lifts the arm, goes on the platter, and starts to
+	// A record and its needle. A new record lifts the arm, takes its place, and starts to
 	// turn once the needle has landed.
 	import Disc from './Disc.svelte';
 
 	let { index }: { index: number } = $props();
 
-	// The first record waits for the player to scroll into view
+	// The first record waits for the picture to scroll into view
 	let ready = $state(false);
 	// svelte-ignore state_referenced_locally
-	let onPlatter = $state(index);
+	let playing = $state(index);
 	let down = $state(false);
 	let turning = $state(false);
 
@@ -16,14 +16,14 @@
 		const next = index;
 		if (!ready) return;
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			onPlatter = next;
+			playing = next;
 			down = true;
 			return;
 		}
 		down = false;
 		turning = false;
 		const steps = [
-			setTimeout(() => (onPlatter = next), 450),
+			setTimeout(() => (playing = next), 450),
 			setTimeout(() => (down = true), 850),
 			setTimeout(() => (turning = true), 1750)
 		];
@@ -44,51 +44,33 @@
 	}
 </script>
 
-<div class="deck" aria-hidden="true" {@attach whenSeen}>
-	{#key onPlatter}
+<div class="player" aria-hidden="true" {@attach whenSeen}>
+	{#key playing}
 		<div class="record">
-			<div class={['turn', { turning }]}><Disc index={onPlatter} /></div>
+			<div class={['turn', { turning }]}><Disc index={playing} /></div>
 		</div>
 	{/key}
 	<svg viewBox="0 0 116 100">
-		<circle cx="102" cy="88" r="4.5" fill="none" stroke="#000" stroke-width="1.2" />
-		<circle cx="102" cy="88" r="2" fill={turning ? '#FB9412' : '#000'} />
-		<circle cx="102" cy="17" r="8.5" fill="#E2E2E2" stroke="#000" stroke-width="1.2" />
 		<g class={['arm', { down }]}>
-			<path d="M102 6V66L99 74" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round" />
-			<rect x="98.5" y="3" width="7" height="8" rx="1" />
-			<path d="M100.6 72.4l-4.8-1.8-3.4 9.2 4.8 1.8z" />
-			<path d="M94.6 80.6l-1 2.8" stroke="#FB9412" stroke-width="1.6" />
-			<circle cx="102" cy="17" r="3.6" />
+			<path d="M108 3V63L105 71" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round" />
+			<rect x="104.5" width="7" height="8" rx="1" />
+			<path d="M106.6 69.4l-4.8-1.8-3.4 9.2 4.8 1.8z" />
+			<circle cx="108" cy="14" r="4.5" />
 		</g>
 	</svg>
 </div>
 
 <style>
-	.deck {
+	.player {
 		position: relative;
 		aspect-ratio: 116 / 100;
-		border-radius: 3.5%;
-		background: #fff;
-	}
-
-	/* The platter under the record */
-	.deck::before {
-		content: '';
-		position: absolute;
-		left: 2.6%;
-		top: 5%;
-		width: 77.6%;
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: #dcdcdc;
 	}
 
 	.record {
 		position: absolute;
-		left: 4.3%;
-		top: 7%;
-		width: 74.1%;
+		left: 0;
+		top: 0;
+		width: 86.2%;
 		animation: place 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 	}
 
@@ -121,7 +103,7 @@
 	}
 
 	.arm {
-		transform-origin: 102px 17px;
+		transform-origin: 108px 14px;
 		transition: transform 0.42s cubic-bezier(0.4, 0, 0.6, 1);
 	}
 
