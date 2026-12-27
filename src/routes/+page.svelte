@@ -73,7 +73,7 @@
             <img src="/images/optimized/desktop/cocktail.webp" alt="Orange slice in a glass of pink drink against a blue background" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold mb-2">LLM Finetuning</h3>
-          <p>Is rhythm, creativity and a sense of deeper meaning uniquely human? Finetuned Pythia, an open-source language model, on 29 songs to find out. A research project at Cornell University.</p>
+          <p>Is rhythm, creativity and a sense of deeper meaning uniquely human? Finetuned Pythia, an open-source language model, on 29 songs to find out.</p>
           <p class="mt-3">
             <a href="/work/llm-finetuning" class="font-bold after:absolute after:inset-0">
               <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See the project</span>
