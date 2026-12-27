@@ -88,7 +88,7 @@
 					<button
 						type="button"
 						class={{ chosen: word === chosen }}
-						style:--share={(p / top[0][1]) * 0.86 + 0.02}
+						style:--share={(p / top[0][1]) * 0.74 + 0.02}
 						onclick={() => add(word)}
 					>
 						<span>{nameOf(word)}</span><span>{percent(p)}</span>
@@ -112,9 +112,9 @@
 
 <style>
 	.sentence {
-		min-height: 3.4em;
+		min-height: 4.48em;
 		margin-block: clamp(1.5rem, 3.5vw, 2.75rem);
-		font-size: clamp(1.875rem, 5vw, 4rem);
+		font-size: clamp(1.5rem, 7.4vw, 1.875rem);
 		font-weight: 700;
 		font-optical-sizing: none;
 		line-height: 1.12;
@@ -138,6 +138,7 @@
 	@media (min-width: 768px) {
 		.sentence {
 			min-height: 2.24em;
+			font-size: clamp(2.375rem, 5vw, 4rem);
 		}
 	}
 

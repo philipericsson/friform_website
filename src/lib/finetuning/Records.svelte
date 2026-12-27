@@ -1,5 +1,6 @@
 <script lang="ts">
 	// The dataset as a shelf of records. Choose a sleeve and its record goes on the player.
+	import Choices from './Choices.svelte';
 	import Disc from './Disc.svelte';
 	import Pill from './Pill.svelte';
 	import Shine from './Shine.svelte';
@@ -30,18 +31,20 @@
 
 <div style:background={PINK} style:--pink={PINK}>
 	<div class="container mx-auto px-4 py-10 md:py-20 text-black">
-		<div class="flex flex-wrap gap-2" role="group" aria-label="Filter by genre">
+		<Choices label="Filter by genre">
 			<Pill pressed={!group} onclick={() => filter()}>All {SONGS.length}</Pill>
 			{#each groups as name (name)}
 				<Pill pressed={group === name} onclick={() => filter(name)}>{name} {size(name)}</Pill>
 			{/each}
-		</div>
+		</Choices>
 
 		<div class="crate">
 			<div class="playing" aria-live="polite">
 				<Turntable index={current} bind:out sleeve={(i) => shelf.children[i].firstElementChild as HTMLElement} />
-				<h3>{song.title}</h3>
-				<p>{song.artist}</p>
+				<div>
+					<h3>{song.title}</h3>
+					<p>{song.artist}</p>
+				</div>
 				<p class="note"><b>{song.genre}.</b> {song.note ?? ''}</p>
 			</div>
 			<div class="shelf" bind:this={shelf}>
@@ -65,13 +68,21 @@
 <style>
 	.crate {
 		display: grid;
-		gap: 1.75rem;
-		margin-top: 1.75rem;
+		gap: 1rem;
+		margin-top: 1.25rem;
+	}
+
+	/* On a phone the player is small, with the title beside it, so that it stays in view
+	   while choosing from the sleeves below */
+	.playing {
+		display: grid;
+		grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+		gap: 0.75rem 1rem;
+		align-items: center;
 	}
 
 	h3 {
-		margin-top: 1.25rem;
-		font-size: 1.75rem;
+		font-size: 1.375rem;
 		font-weight: 700;
 		line-height: 1.1;
 		letter-spacing: -0.035em;
@@ -83,15 +94,15 @@
 	}
 
 	.note {
+		grid-column: 1 / -1;
 		min-height: 4.5em;
-		margin-top: 0.75rem;
 	}
 
 	.shelf {
 		display: grid;
-		grid-template-columns: repeat(5, 1fr);
+		grid-template-columns: repeat(6, 1fr);
 		align-content: start;
-		gap: 0.875rem 0.5rem;
+		gap: 0.75rem 0.375rem;
 	}
 
 	/* The cover leaves room for the record to peek out on the right */
@@ -137,9 +148,22 @@
 		}
 	}
 
-	@media (min-width: 768px) {
+	@media (max-width: 359px) {
 		.shelf {
-			grid-template-columns: repeat(6, 1fr);
+			grid-template-columns: repeat(5, 1fr);
+		}
+	}
+
+	@media (min-width: 768px) {
+		.playing {
+			display: block;
+		}
+
+		.note {
+			margin-top: 0.75rem;
+		}
+
+		.shelf {
 			gap: clamp(0.875rem, 1.6vw, 1.375rem) clamp(0.5rem, 1vw, 0.75rem);
 		}
 

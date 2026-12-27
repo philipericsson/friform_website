@@ -1,5 +1,6 @@
 <script lang="ts">
 	// The same opening, answered by the model before and after finetuning
+	import Choices from './Choices.svelte';
 	import Pill from './Pill.svelte';
 	import { ORANGE, SKY } from './colors';
 	import { REPLIES } from './replies';
@@ -48,7 +49,7 @@
 		<h4>Estimated odds for {reply.about ?? 'the first word'}</h4>
 		<ul>
 			{#each reply.odds as chance, i (i)}
-				<li class={{ picked: i === reply.picked[when] }} style:--share={chance[when] / 40}>
+				<li class={{ picked: i === reply.picked[when] }} style:--share={chance[when] / 50}>
 					<span>{chance.word}</span>
 					{#if i === reply.picked[when]}<em>picked</em>{/if}
 					<span>~{chance[when]}%</span>
@@ -63,7 +64,7 @@
 <div style:--orange={ORANGE} style:--sky={SKY}>
 	<div class="container mx-auto px-4 pb-8 md:pb-12">
 		<p class="mb-4">Pick an opening</p>
-		<div class="flex flex-wrap gap-2" role="group" aria-label="Openings">
+		<Choices label="Openings">
 			{#each REPLIES as { opening }, i (opening)}
 				<Pill
 					pressed={i === current}
@@ -73,7 +74,7 @@
 					}}>{opening}</Pill
 				>
 			{/each}
-		</div>
+		</Choices>
 	</div>
 
 	<div class="sides" {@attach whenSeen}>
@@ -94,10 +95,23 @@
 </div>
 
 <style>
+	/* Side by side at every size, so that a new opening changes both in view */
+	.sides > div {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
 	.side {
 		position: relative;
-		padding-block: 2rem 2.5rem;
-		min-height: 36rem;
+		padding-block: 1.5rem 2rem;
+	}
+
+	.before {
+		padding-right: 0.75rem;
+	}
+
+	.after {
+		padding-left: 0.75rem;
 	}
 
 	/* Each half's color runs to the edge of the screen */
@@ -109,7 +123,12 @@
 		background: #f0f0f0;
 	}
 
+	.before::before {
+		right: 0;
+	}
+
 	.after::before {
+		left: 0;
 		background: var(--sky);
 	}
 
@@ -120,16 +139,18 @@
 	}
 
 	h3 {
-		margin-bottom: 1.25rem;
-		font-size: 1.5rem;
+		margin-bottom: 0.75rem;
+		font-size: 1.125rem;
 		font-weight: 700;
-		line-height: 2rem;
+		line-height: 1.5rem;
 		letter-spacing: -0.02em;
 	}
 
 	h4 {
-		margin-bottom: 0.625rem;
+		margin-bottom: 0.5rem;
+		font-size: 0.875rem;
 		font-weight: 500;
+		line-height: 1.25rem;
 	}
 
 	ul {
@@ -143,10 +164,10 @@
 		display: flex;
 		align-items: center;
 		gap: 0.625rem;
-		height: 42px;
-		padding-inline: 0.875rem;
+		height: 34px;
+		padding-inline: 0.5rem;
 		background: rgb(255 255 255 / 0.35);
-		font-size: 1.125rem;
+		font-size: 0.9375rem;
 		font-weight: 700;
 		letter-spacing: -0.015em;
 	}
@@ -173,7 +194,9 @@
 		position: relative;
 	}
 
+	/* Orange says it on a phone, where there is no room for the word */
 	em {
+		display: none;
 		font-size: 0.9375rem;
 		font-style: normal;
 		font-weight: 500;
@@ -181,13 +204,14 @@
 
 	li > :last-child {
 		margin-left: auto;
-		font-size: 1rem;
+		font-size: 0.875rem;
 		font-weight: 500;
 		font-variant-numeric: tabular-nums;
 	}
 
 	.side > p {
-		font-size: clamp(1.3125rem, 2.35vw, 1.9375rem);
+		min-height: 17.5em;
+		font-size: 1.0625rem;
 		font-weight: 600;
 		font-optical-sizing: none;
 		line-height: 1.38;
@@ -201,9 +225,35 @@
 	}
 
 	@media (min-width: 768px) {
-		.sides > div {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
+		h3 {
+			margin-bottom: 1.25rem;
+			font-size: 1.5rem;
+			line-height: 2rem;
+		}
+
+		h4 {
+			margin-bottom: 0.625rem;
+			font-size: 1rem;
+			line-height: 1.5rem;
+		}
+
+		li {
+			height: 42px;
+			padding-inline: 0.875rem;
+			font-size: 1.125rem;
+		}
+
+		em {
+			display: inline;
+		}
+
+		li > :last-child {
+			font-size: 1rem;
+		}
+
+		.side > p {
+			min-height: 0;
+			font-size: clamp(1.3125rem, 2.35vw, 1.9375rem);
 		}
 
 		.side {
@@ -219,13 +269,6 @@
 			padding-left: clamp(1.5rem, 4vw, 4rem);
 		}
 
-		.before::before {
-			right: 0;
-		}
-
-		.after::before {
-			left: 0;
-		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
