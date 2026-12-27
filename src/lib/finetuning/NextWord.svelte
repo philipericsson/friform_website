@@ -1,6 +1,7 @@
 <script lang="ts">
 	// The next-word game. The model behind it runs in the visitor's browser.
 	import { onMount } from 'svelte';
+	import Choices from './Choices.svelte';
 	import Pill from './Pill.svelte';
 	import { SKY } from './colors';
 	import { nameOf, pick, readBook, write, type Book } from './words';
@@ -70,11 +71,11 @@
 
 <div style:background={SKY}>
 	<div class="container mx-auto px-4 py-10 md:py-20 text-black">
-		<div class="flex flex-wrap gap-2" role="group" aria-label="Start with">
+		<Choices label="Start with">
 			{#each STARTS as text, i (text)}
 				<Pill pressed={start === i} onclick={() => begin(i)}>{text}</Pill>
 			{/each}
-		</div>
+		</Choices>
 
 		<p class="sentence" aria-live={writing ? 'off' : 'polite'}>
 			{STARTS[start]}<b>{sentence}</b><i></i>

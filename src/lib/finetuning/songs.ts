@@ -88,7 +88,7 @@ export const SONGS: Song[] = [
 	{
 		title: 'Lost',
 		artist: 'Frank Ocean',
-		group: 'R&B and soul',
+		group: 'R&B',
 		genre: 'R&B, soul',
 		note: 'Mostly a list of cities on the page. The story sits underneath, which is hard for a word guesser.'
 	},
@@ -98,7 +98,7 @@ export const SONGS: Song[] = [
 		group: 'Hip-hop',
 		genre: 'Electronic, hip-hop'
 	},
-	{ title: 'Sexual Healing', artist: 'Marvin Gaye', group: 'R&B and soul', genre: 'R&B, soul' },
+	{ title: 'Sexual Healing', artist: 'Marvin Gaye', group: 'R&B', genre: 'R&B, soul' },
 	{
 		title: 'Running Up That Hill',
 		artist: 'Kate Bush',

@@ -16,7 +16,6 @@
 	const NOTES = [0, 3, 5, 7, 10];
 
 	let sound = $state(false);
-	let played = $state(false);
 	let audio: AudioContext | undefined;
 
 	function toggleSound() {
@@ -121,7 +120,6 @@
 		function pluck(i: number, strength: number) {
 			const string = strings[i];
 			if (!string) return;
-			played = true;
 			string.a = Math.max(-26, Math.min(26, strength));
 			string.t = 0;
 			const now = performance.now();
@@ -192,7 +190,6 @@
 			</svg>
 			Sound
 		</button>
-		{#if !played}<p>Strum the strings</p>{/if}
 	</div>
 </section>
 
@@ -230,16 +227,6 @@
 		font-weight: 600;
 		line-height: 1.5rem;
 		pointer-events: auto;
-	}
-
-	p {
-		display: flex;
-		align-items: center;
-		padding-inline: 1rem;
-		background: #000;
-		color: #fff;
-		font-size: 1.0625rem;
-		font-weight: 500;
 	}
 
 	.sound {
