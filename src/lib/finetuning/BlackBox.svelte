@@ -239,7 +239,18 @@
 			}}>{open ? 'Close the box' : 'Open the box'}</button
 		>
 		{#if open}
-			<button type="button" aria-pressed={sound} onclick={toggleSound}>{sound ? 'Sound off' : 'Sound on'}</button>
+			<!-- The label stays the same: aria-pressed says whether sound is on -->
+			<button type="button" class="sound" aria-pressed={sound} onclick={toggleSound}>
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" stroke="none" />
+					{#if sound}
+						<path d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" />
+					{:else}
+						<path d="M17 9.5l5 5M22 9.5l-5 5" />
+					{/if}
+				</svg>
+				Sound
+			</button>
 		{/if}
 	</div>
 </section>
@@ -278,6 +289,20 @@
 		font-weight: 600;
 		line-height: 1.5rem;
 		pointer-events: auto;
+	}
+
+	.sound {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	svg {
+		width: 1.375rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linecap: round;
 	}
 
 	button[aria-pressed='true'] {
