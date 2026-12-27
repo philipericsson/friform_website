@@ -1,51 +1,35 @@
 <script lang="ts">
-	// A row of buttons. On a phone it is one line to swipe through, running to both edges
-	// of the screen so that a cut-off button shows there is more. On a wide screen it wraps.
+	// A group of buttons, all in view at once. They are more compact on a phone, so that
+	// they take few lines.
 	import type { Snippet } from 'svelte';
 
 	let { label, children }: { label: string; children: Snippet } = $props();
-
-	// Brings the chosen button to the middle, which shows what is on either side of it
-	function center(row: HTMLElement) {
-		const click = (event: Event) => {
-			const button = (event.target as Element).closest('button');
-			if (!button) return;
-			const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-			const middle = button.offsetLeft - row.offsetLeft + button.offsetWidth / 2;
-			row.scrollTo({ left: middle - row.clientWidth / 2, behavior: reduced ? 'auto' : 'smooth' });
-		};
-		row.addEventListener('click', click);
-		return () => row.removeEventListener('click', click);
-	}
 </script>
 
-<div class="choices" role="group" aria-label={label} {@attach center}>{@render children()}</div>
+<div class="choices" role="group" aria-label={label}>{@render children()}</div>
 
 <style>
 	.choices {
 		display: flex;
-		gap: 0.5rem;
-		margin: -6px -1rem;
-		padding: 6px 1rem;
-		overflow-x: auto;
-		overscroll-behavior-x: contain;
-		scrollbar-width: none;
-	}
-
-	.choices::-webkit-scrollbar {
-		display: none;
+		flex-wrap: wrap;
+		gap: 0.375rem;
 	}
 
 	.choices :global(button) {
-		flex: none;
+		padding-inline: 0.625rem;
+		font-size: 0.9375rem;
+		letter-spacing: -0.01em;
 	}
 
 	@media (min-width: 768px) {
 		.choices {
-			flex-wrap: wrap;
-			margin: 0;
-			padding: 0;
-			overflow: visible;
+			gap: 0.5rem;
+		}
+
+		.choices :global(button) {
+			padding-inline: 1.25rem;
+			font-size: 1.0625rem;
+			letter-spacing: normal;
 		}
 	}
 </style>
