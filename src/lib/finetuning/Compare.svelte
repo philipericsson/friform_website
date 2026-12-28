@@ -26,6 +26,8 @@
 		}, 65);
 	}
 
+	const percent = (n: number) => (n < 1 ? '<1%' : `${Math.round(n)}%`);
+
 	const words = (text: string, count: number) => (text.match(/\s*\S+/g) ?? []).slice(0, count).join('');
 
 	// The text a choice stands for: ", comma" is ",", "-er, joined on" is "er"
@@ -82,10 +84,12 @@
 
 {#snippet odds(when: 'before' | 'after')}
 	<ul>
+		<!-- A picked word with tiny odds still gets a sliver of orange you can see -->
 		{#each reply.odds as chance, i (i)}
-			<li class={{ picked: i === reply.picked[when] }} style:--share={chance[when] / 50}>
+			<li class={{ picked: i === reply.picked[when] }} style:--share={i === reply.picked[when] ? Math.max(chance[when] / 50, 0.04) : chance[when] / 50}
+			>
 				<span>{chance.word}</span>
-				<span>~{chance[when]}%</span>
+				<span>{percent(chance[when])}</span>
 			</li>
 		{/each}
 	</ul>
@@ -128,8 +132,8 @@
 			<div class="why">
 				{@render step(3, 'Why that word')}
 				<p class="key">
-					<span class="swatch" aria-hidden="true"></span>The word it picked. Illustrative odds for
-					{reply.about ?? 'the first word'}, not measured.
+					<span class="swatch" aria-hidden="true"></span>The word it picked. The bars show the odds
+					for {reply.about ?? 'the first word'}.
 				</p>
 			</div>
 			<div class="side before">{@render odds('before')}</div>

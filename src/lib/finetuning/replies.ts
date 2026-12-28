@@ -1,8 +1,10 @@
 // What Pythia wrote before and after finetuning, from the project's own results. The only
 // edit is a line break where the finetuned model used a capital to start a new line.
 //
-// The odds are informed guesses, not measurements. The project saved the replies and not
-// the odds, so only `picked` (the first thing each version wrote) is known.
+// The odds before finetuning are measured: EleutherAI/pythia-410m, the untouched model, on the
+// same openings (the paper's curly apostrophe in "We’ll"), at temperature 1. A word made of
+// several tokens gets the product of their odds. The finetuned model's odds were not saved,
+// so those are estimates, set so that the word it picked is among its likeliest.
 type Chance = { word: string; before: number; after: number };
 export type Reply = {
 	opening: string;
@@ -27,11 +29,11 @@ export const REPLIES: Reply[] = [
 		verdict:
 			'The untouched model drifts from a film quote into something like an encyclopedia table. The finetuned one hears the start of a love song.',
 		odds: [
-			{ word: ', comma', before: 31, after: 19 },
-			{ word: '. full stop', before: 24, after: 10 },
-			{ word: 'and', before: 5, after: 16 },
-			{ word: 'to', before: 3, after: 7 },
-			{ word: 'in', before: 4, after: 5 }
+			{ word: ', comma', before: 12.5, after: 17 },
+			{ word: 'to', before: 7.8, after: 6 },
+			{ word: 'and', before: 7.5, after: 14 },
+			{ word: '. full stop', before: 5.2, after: 8 },
+			{ word: 'in', before: 4.1, after: 5 }
 		],
 		picked: { before: 0, after: 2 }
 	},
@@ -45,13 +47,13 @@ export const REPLIES: Reply[] = [
 		verdict:
 			'“Problems” sent the untouched model to a programming forum, and it answered in C++. The song was not in the dataset, and the finetuned model still treated it as a lyric.',
 		odds: [
-			{ word: 'I', before: 14, after: 15 },
-			{ word: 'this', before: 8, after: 3 },
-			{ word: 'that’s', before: 6, after: 4 },
-			{ word: 'you', before: 3, after: 11 },
-			{ word: 'one', before: 2, after: 8 }
+			{ word: 'I', before: 18.8, after: 16 },
+			{ word: 'it', before: 4.0, after: 3 },
+			{ word: 'you', before: 3.46, after: 9 },
+			{ word: 'that', before: 2.3, after: 4 },
+			{ word: 'one', before: 1.1, after: 11 }
 		],
-		picked: { before: 2, after: 4 }
+		picked: { before: 3, after: 4 }
 	},
 	{
 		opening: 'Hotel California',
@@ -64,13 +66,13 @@ export const REPLIES: Reply[] = [
 			'This is where the project began. The finetuned model stays on the road and keeps painting the scene. None of these lines are in the song.',
 		about: 'the first word after the comma',
 		odds: [
-			{ word: 'And', before: 12, after: 14 },
-			{ word: 'I', before: 11, after: 10 },
-			{ word: 'The', before: 10, after: 9 },
-			{ word: 'A', before: 4, after: 12 },
-			{ word: 'Closer', before: 1, after: 1 }
+			{ word: 'I', before: 7.7, after: 14 },
+			{ word: 'A', before: 3.7, after: 12 },
+			{ word: 'The', before: 3.0, after: 9 },
+			{ word: 'My', before: 2.8, after: 6 },
+			{ word: 'Closer', before: 0.05, after: 0.3 }
 		],
-		picked: { before: 4, after: 3 }
+		picked: { before: 4, after: 1 }
 	},
 	{
 		opening: 'Please grab a Sprite',
@@ -81,13 +83,13 @@ export const REPLIES: Reply[] = [
 		verdict:
 			'A product manual on one side. On the other, a rhythm: repeat the phrase, swap the last word.',
 		odds: [
-			{ word: '. full stop', before: 17, after: 14 },
-			{ word: 'and', before: 12, after: 15 },
-			{ word: 'Kit', before: 9, after: 2 },
-			{ word: ', comma', before: 8, after: 21 },
-			{ word: 'from', before: 7, after: 4 }
+			{ word: 'Kit', before: 16.2, after: 3 },
+			{ word: 'and', before: 7.1, after: 14 },
+			{ word: 'from', before: 3.6, after: 3 },
+			{ word: ', comma', before: 2.6, after: 19 },
+			{ word: '. full stop', before: 2.2, after: 9 }
 		],
-		picked: { before: 2, after: 3 }
+		picked: { before: 0, after: 3 }
 	},
 	{
 		opening: 'Yung Lean',
@@ -98,11 +100,11 @@ export const REPLIES: Reply[] = [
 		verdict:
 			'The untouched model invents people in the style of Wikipedia. With one of his songs in the dataset, the finetuned model connects the name with music.',
 		odds: [
-			{ word: ', comma', before: 13, after: 24 },
-			{ word: '( bracket', before: 9, after: 2 },
-			{ word: 'and', before: 8, after: 10 },
-			{ word: 'is', before: 7, after: 9 },
-			{ word: '-er, joined on', before: 3, after: 1 }
+			{ word: ', comma', before: 9.5, after: 22 },
+			{ word: 'new line', before: 7.0, after: 9 },
+			{ word: '( bracket', before: 2.8, after: 1 },
+			{ word: 'is', before: 2.7, after: 6 },
+			{ word: '-er, joined on', before: 0.24, after: 0.2 }
 		],
 		picked: { before: 4, after: 0 }
 	},
@@ -114,12 +116,12 @@ export const REPLIES: Reply[] = [
 		verdict:
 			'Reggae humming is the one opening where both versions sound alike, though the finetuned model keeps a steadier beat.',
 		odds: [
-			{ word: 'yo', before: 30, after: 15 },
-			{ word: 'yoy', before: 22, after: 18 },
-			{ word: ', comma', before: 11, after: 33 },
-			{ word: 'new line', before: 9, after: 4 },
-			{ word: 'woe', before: 3, after: 8 }
+			{ word: '-oy, joined on', before: 12.6, after: 8 },
+			{ word: 'new line', before: 9.2, after: 6 },
+			{ word: ', comma', before: 6.4, after: 24 },
+			{ word: 'yoy', before: 2.5, after: 14 },
+			{ word: 'woe', before: 0.29, after: 9 }
 		],
-		picked: { before: 3, after: 2 }
+		picked: { before: 1, after: 2 }
 	}
 ];
