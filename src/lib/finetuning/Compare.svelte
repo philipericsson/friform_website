@@ -5,6 +5,7 @@
 	import Choices from './Choices.svelte';
 	import Pill from './Pill.svelte';
 	import { ORANGE, SKY } from './colors';
+	import type { Snippet } from 'svelte';
 	import { REPLIES, type Reply } from './replies';
 
 	const ALL = 999;
@@ -25,6 +26,10 @@
 			}
 		}, 65);
 	}
+
+	const given = (r: Reply) => (r.given ? r.given[0].toUpperCase() + r.given.slice(1) : `“${r.opening}”`);
+
+	const keyText = (r: Reply) => `The word it picked. The bars show the odds for ${r.about ?? 'the first word'}.`;
 
 	const percent = (n: number) => (n < 1 ? '<1%' : `${Math.round(n)}%`);
 
@@ -74,12 +79,28 @@
 	<p class="step"><span aria-hidden="true">{n}</span>{label}</p>
 {/snippet}
 
-{#snippet wrote(when: 'before' | 'after')}
+<!-- Every possible text sits invisibly in the same spot, so the box is always as tall as the
+     longest one, at any width. Nothing below moves while a reply types or the opening changes. -->
+{#snippet stack(texts: string[], className: string, visible: Snippet)}
+	<div class="stack">
+		{#each texts as text, i (i)}
+			<p class="{className} ghost" aria-hidden="true">{text}</p>
+		{/each}
+		{@render visible()}
+	</div>
+{/snippet}
+
+{#snippet typing(when: 'before' | 'after')}
 	<p class="wrote">
 		<span class="lead" aria-hidden="true">…</span>{parts[when].start}{#if parts[when].word !== undefined}<mark
 				>{#if parts[when].newline}↵{/if}{parts[when].word}</mark
 			>{parts[when].rest}{/if}
 	</p>
+{/snippet}
+
+{#snippet wrote(when: 'before' | 'after')}
+	{#snippet visible()}{@render typing(when)}{/snippet}
+	{@render stack(REPLIES.map((r) => `…↵${r[when]}`), 'wrote', visible)}
 {/snippet}
 
 {#snippet odds(when: 'before' | 'after')}
@@ -110,31 +131,29 @@
 					>
 				{/each}
 			</Choices>
-			<p class="given">
-				<span class="label">Both versions were given</span>
-				<span class="quote">{reply.given ? reply.given[0].toUpperCase() + reply.given.slice(1) : `“${reply.opening}”`}</span>
-			</p>
+			<p class="label">Both versions were given</p>
+			{#snippet quote()}<p class="quote">{given(reply)}</p>{/snippet}
+			{@render stack(REPLIES.map(given), 'quote', quote)}
 		</div>
 	</div>
 
 	<div class="sides">
 		<div class="container mx-auto px-4 grid-2">
 			{@render step(2, 'What they wrote')}
-			<div class="side before">
-				<h3>Before finetuning</h3>
-				{@render wrote('before')}
-			</div>
-			<div class="side after">
-				<h3>After finetuning</h3>
-				{@render wrote('after')}
-			</div>
+			<!-- The headings get their own row, so the replies start level even when one wraps -->
+			<h3 class="before">Before finetuning</h3>
+			<h3 class="after">After finetuning</h3>
+			<div class="side before">{@render wrote('before')}</div>
+			<div class="side after">{@render wrote('after')}</div>
 
 			<div class="why">
 				{@render step(3, 'Why that word')}
-				<p class="key">
-					<span class="swatch" aria-hidden="true"></span>The word it picked. The bars show the odds
-					for {reply.about ?? 'the first word'}.
-				</p>
+				{#snippet key()}
+					<p class="key">
+						<span class="swatch" aria-hidden="true"></span>{keyText(reply)}
+					</p>
+				{/snippet}
+				{@render stack(REPLIES.map((r) => `■ ${keyText(r)}`), 'key', key)}
 			</div>
 			<div class="side before">{@render odds('before')}</div>
 			<div class="side after">{@render odds('after')}</div>
@@ -144,7 +163,8 @@
 	<div class="band bottom">
 		<div class="container mx-auto px-4">
 			{@render step(4, 'The difference')}
-			<p class="verdict" aria-live="polite">{reply.verdict}</p>
+			{#snippet verdict()}<p class="verdict" aria-live="polite">{reply.verdict}</p>{/snippet}
+			{@render stack(REPLIES.map((r) => r.verdict), 'verdict', verdict)}
 		</div>
 	</div>
 </div>
@@ -184,19 +204,14 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	.given {
-		margin-top: 1.5rem;
-	}
-
 	.label {
-		display: block;
+		margin-top: 1.5rem;
 		margin-bottom: 0.25rem;
 		font-size: 0.875rem;
 		opacity: 0.7;
 	}
 
 	.quote {
-		display: block;
 		font-size: 1.375rem;
 		font-weight: 600;
 		line-height: 1.3;
@@ -229,12 +244,24 @@
 		padding-bottom: 1.25rem;
 	}
 
-	.side.before {
+	.grid-2 > .before {
 		grid-column: 1;
 	}
 
-	.side.after {
+	.grid-2 > .after {
 		grid-column: 2;
+	}
+
+	.stack {
+		display: grid;
+	}
+
+	.stack > * {
+		grid-area: 1 / 1;
+	}
+
+	.ghost {
+		visibility: hidden;
 	}
 
 	/* Gray for before and blue for after, each running to the edge of the screen. Rows
@@ -260,7 +287,6 @@
 	}
 
 	.wrote {
-		min-height: 12.5em;
 		font-size: 1.0625rem;
 		font-weight: 600;
 		font-optical-sizing: none;
@@ -364,7 +390,6 @@
 		font-size: 1.125rem;
 		line-height: 1.5;
 		text-wrap: pretty;
-		min-height: 4.5em;
 	}
 
 	@media (min-width: 768px) {
@@ -396,7 +421,6 @@
 		}
 
 		.wrote {
-			min-height: 7.5em;
 			font-size: clamp(1.3125rem, 2.35vw, 1.9375rem);
 		}
 
@@ -421,7 +445,6 @@
 
 		.verdict {
 			font-size: 1.375rem;
-			min-height: 3em;
 		}
 	}
 
