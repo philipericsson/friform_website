@@ -990,17 +990,54 @@ let lastUpdateTime = Date.now();
 let colorUpdateTimer = 0.0;
 
 // Phones get no pointer input (touch scrolls the page), so without this the
-// opening burst fades to white paper within seconds. A small splash every
-// couple of seconds keeps the ink moving. Desktop paints with the mouse instead.
-const DRIP_EVERY = 1.1;
-let dripTimer = 0.0;
+// opening burst fades to white paper within seconds. Instead, invisible brushes
+// drift slowly across the hero and paint the way a hovering mouse does on
+// desktop: fine capped marks with a gentle push, so ink flows in as strands
+// rather than splashing. Desktop paints with the real mouse instead.
+const BRUSHES = 3;          // how many drift at once
+const BRUSH_SPEED = 0.3;    // screen widths a second
+const BRUSH_TURN = 1.6;     // how much a brush can curve, radians a second
+const BRUSH_LIFE = [2.2, 3.6]; // seconds, shortest and longest
+let brushes = [];
+
+function newBrush () {
+    return {
+        x: 0.1 + Math.random() * 0.8,
+        y: 0.1 + Math.random() * 0.8,
+        heading: Math.random() * Math.PI * 2,
+        turn: (Math.random() - 0.5) * 2 * BRUSH_TURN,
+        life: BRUSH_LIFE[0] + Math.random() * (BRUSH_LIFE[1] - BRUSH_LIFE[0]),
+        travelled: 0,
+        color: generateColor()
+    };
+}
 
 function drip (dt) {
     if (!isTouchPrimaryDevice) return;
-    dripTimer += dt;
-    if (dripTimer < DRIP_EVERY) return;
-    dripTimer = 0.0;
-    multipleSplats(Math.random() < 0.5 ? 2 : 3);
+    brushes = brushes.filter(b => b.life > 0);
+    // Stagger new brushes so they do not all start and stop together
+    if (brushes.length < BRUSHES && Math.random() < dt * 1.5)
+        brushes.push(newBrush());
+
+    const aspectRatio = canvas.width / canvas.height;
+    // A little firmer than a hovering mouse, so the ink still marbles
+    const force = config.SPLAT_FORCE * config.HOVER_FORCE * 1.8;
+    brushes.forEach(b => {
+        b.life -= dt;
+        b.heading += b.turn * dt;
+        const stepX = Math.cos(b.heading) * BRUSH_SPEED * dt / aspectRatio;
+        const stepY = Math.sin(b.heading) * BRUSH_SPEED * dt;
+        b.x += stepX;
+        b.y += stepY;
+        // Steer back in at the edges
+        if (b.x < 0.05 || b.x > 0.95 || b.y < 0.05 || b.y > 0.95)
+            b.heading = Math.atan2(0.5 - b.y, (0.5 - b.x) * aspectRatio);
+        b.travelled += Math.hypot(stepX * aspectRatio, stepY);
+        if (b.travelled < config.SPLAT_SPACING) return;
+        b.travelled = 0;
+        splat(b.x, b.y, correctDeltaX(stepX) * force, correctDeltaY(stepY) * force, b.color,
+              config.POINTER_SPLAT_RADIUS, config.POINTER_DYE_CEILING);
+    });
 }
 
 // With reduced motion on, show one finished frame of the art instead of moving it.
