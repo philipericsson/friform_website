@@ -990,14 +990,14 @@ let lastUpdateTime = Date.now();
 let colorUpdateTimer = 0.0;
 
 // Phones get no pointer input (touch scrolls the page), so without this the
-// opening burst fades to white paper within seconds. Instead, invisible brushes
-// drift slowly across the hero and paint the way a hovering mouse does on
-// desktop: fine capped marks with a gentle push, so ink flows in as strands
-// rather than splashing. Desktop paints with the real mouse instead.
-const BRUSHES = 3;          // how many drift at once
-const BRUSH_SPEED = 0.3;    // screen widths a second
-const BRUSH_TURN = 1.6;     // how much a brush can curve, radians a second
-const BRUSH_LIFE = [2.2, 3.6]; // seconds, shortest and longest
+// opening burst fades to white paper within seconds. Instead, one invisible
+// brush drifts slowly across the hero in a long, gently curving stroke, laying
+// down fine capped marks with very little push, so the ink is drawn rather than
+// thrown. Desktop paints with the real mouse instead.
+const BRUSHES = 1;          // how many drift at once
+const BRUSH_SPEED = 0.12;   // screen widths a second
+const BRUSH_TURN = 0.7;     // how much a brush can curve, radians a second
+const BRUSH_LIFE = [6, 9];  // seconds, shortest and longest
 let brushes = [];
 
 function newBrush () {
@@ -1020,8 +1020,8 @@ function drip (dt) {
         brushes.push(newBrush());
 
     const aspectRatio = canvas.width / canvas.height;
-    // A little firmer than a hovering mouse, so the ink still marbles
-    const force = config.SPLAT_FORCE * config.HOVER_FORCE * 1.8;
+    // Half a hovering mouse's push: the stroke is laid down rather than thrown
+    const force = config.SPLAT_FORCE * config.HOVER_FORCE * 0.5;
     brushes.forEach(b => {
         b.life -= dt;
         b.heading += b.turn * dt;
@@ -1432,6 +1432,10 @@ function correctRadius (radius) {
 }
 
 const isTouchPrimaryDevice = window.matchMedia('(pointer: coarse)').matches;
+// With one slow brush instead of a mouse, ink has to linger for the stroke to
+// read as a long line rather than a short comet. On desktop it fades in about a
+// second, so fresh mouse marks stay crisp.
+if (isTouchPrimaryDevice) config.DENSITY_DISSIPATION = 0.3;
 
 // Listening on the hero rather than the canvas: the headline's call-to-action
 // sits above the canvas with pointer-events enabled, and binding to the canvas
