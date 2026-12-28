@@ -9,6 +9,7 @@
 	import { PINK } from './colors';
 	import { SONGS } from './songs';
 
+	// Biggest genres first
 	const size = (group: string) => SONGS.filter((song) => song.group === group).length;
 	const groups = [...new Set(SONGS.map((song) => song.group))].sort((a, b) => size(b) - size(a));
 
@@ -32,9 +33,9 @@
 <div style:background={PINK} style:--pink={PINK}>
 	<div class="container mx-auto px-4 py-10 md:py-20 text-black">
 		<Choices label="Filter by genre">
-			<Pill pressed={!group} onclick={() => filter()}>All {SONGS.length}</Pill>
+			<Pill pressed={!group} onclick={() => filter()}>All</Pill>
 			{#each groups as name (name)}
-				<Pill pressed={group === name} onclick={() => filter(name)}>{name} {size(name)}</Pill>
+				<Pill pressed={group === name} onclick={() => filter(name)}>{name}</Pill>
 			{/each}
 		</Choices>
 
