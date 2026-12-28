@@ -73,10 +73,10 @@
             <img src="/images/optimized/desktop/cocktail.webp" alt="Orange slice in a glass of pink drink against a blue background" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold mb-2">LLM Finetuning</h3>
-          <p>Is rhythm, creativity and a sense of deeper meaning uniquely human? Finetuned Pythia, an open-source language model, on 29 songs to find out.</p>
+          <p>Is rhythm, creativity and a sense of deeper meaning uniquely human? Spittin’ Bars finetuned Pythia, an open-source language model, on 29 songs to find out.</p>
           <p class="mt-3">
-            <a href="/work/llm-finetuning" class="font-bold after:absolute after:inset-0">
-              <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See the project</span>
+            <a href="/work/spittin-bars" class="font-bold after:absolute after:inset-0">
+              <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See Spittin’ Bars</span>
               <span aria-hidden="true" class="inline-block transition-transform duration-150 group-hover:translate-x-1 group-focus-within:translate-x-1 motion-reduce:transition-none">→</span>
             </a>
           </p>
