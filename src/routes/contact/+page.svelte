@@ -191,7 +191,7 @@
 
 <Seo
   title="Contact | FRIFORM"
-  description="Get in touch with Friform, a technology studio based in NYC"
+  description="Get in touch with Friform, a New York studio where engineering meets art."
   path="/contact"
 />
 
