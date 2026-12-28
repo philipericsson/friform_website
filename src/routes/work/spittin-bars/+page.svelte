@@ -113,7 +113,8 @@
 			the finetuned model used a capital to start a new line.
 		</p>
 		<p>
-			Orange marks the word it picked. The model rolls weighted dice, so that is not always the favorite.
+			The model gives every possible next word a chance, then rolls weighted dice, so the word it
+			picks is not always the favorite.
 		</p>
 	{/snippet}
 	{@render story('Same opening, different ending', compare)}
