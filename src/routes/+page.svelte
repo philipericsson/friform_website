@@ -15,8 +15,8 @@
 </script>
 
 <Seo
-  title="FRIFORM | Tech Studio"
-  description="Friform is a technology studio based in NYC"
+  title="FRIFORM | Where engineering meets art"
+  description="Friform is a New York studio where engineering meets art. Built like engineers, made like artists."
   path="/"
 />
 
@@ -43,8 +43,8 @@
   <div class="container mx-auto px-4">
     <div>
       <h2 class="heading mb-16">
-        Deeply technical AI.<br />
-        Genuinely good design.
+        Built like engineers.<br />
+        Made like artists.
       </h2>
 
       <!-- Project showcases -->
@@ -57,7 +57,7 @@
             <source srcset="/images/optimized/desktop/coins.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/coins.webp" alt="Ceiling of colorful blown glass" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2">Custom Agentic AI</h3>
+          <h3 class="text-xl font-bold mb-2">Talking to your money</h3>
           <p>Built Krona, a money app run by custom AI agents, with secure bank connections through Plaid. Approved for the App Store.</p>
           <p class="mt-3">
             <a href="/work/krona" class="font-bold after:absolute after:inset-0">
@@ -72,8 +72,8 @@
             <source srcset="/images/optimized/desktop/cocktail.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/cocktail.webp" alt="Orange slice in a glass of pink drink against a blue background" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2">LLM Finetuning</h3>
-          <p>Is rhythm, creativity and a sense of deeper meaning uniquely human? Spittin’ Bars finetuned Pythia, an open-source language model, on 29 songs to find out.</p>
+          <h3 class="text-xl font-bold mb-2">Is creativity only human?</h3>
+          <p>Spittin’ Bars finetuned Pythia, an open-source language model, on a dataset of song lyrics to find out.</p>
           <p class="mt-3">
             <a href="/work/spittin-bars" class="font-bold after:absolute after:inset-0">
               <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See Spittin’ Bars</span>

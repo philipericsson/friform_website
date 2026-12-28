@@ -4,7 +4,7 @@
 
 <Seo
   title="Our Work | FRIFORM"
-  description="Portfolio of work from Friform, a technology studio based in NYC"
+  description="Selected work from Friform, a New York studio where engineering meets art."
   path="/work/"
 />
 
@@ -22,7 +22,7 @@
             <source srcset="/images/optimized/desktop/coins.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/coins.webp" alt="Ceiling of colorful blown glass" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2">Custom Agentic AI</h3>
+          <h3 class="text-xl font-bold mb-2">Talking to your money</h3>
           <p>Built Krona, a money app run by custom AI agents, with secure bank connections through Plaid. Approved for the App Store.</p>
           <p class="mt-3">
             <a href="/work/krona" class="font-bold after:absolute after:inset-0">
@@ -37,8 +37,8 @@
             <source srcset="/images/optimized/desktop/cocktail.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/cocktail.webp" alt="Orange slice in a glass of pink drink against a blue background" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2">LLM Finetuning</h3>
-          <p>Is rhythm, creativity and a sense of deeper meaning uniquely human? Spittin’ Bars finetuned Pythia, an open-source language model, on 29 songs to find out.</p>
+          <h3 class="text-xl font-bold mb-2">Is creativity only human?</h3>
+          <p>Spittin’ Bars finetuned Pythia, an open-source language model, on a dataset of song lyrics to find out.</p>
           <p class="mt-3">
             <a href="/work/spittin-bars" class="font-bold after:absolute after:inset-0">
               <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See Spittin’ Bars</span>
@@ -52,7 +52,7 @@
             <source srcset="/images/optimized/desktop/eelexflying.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/eelexflying.webp" alt="Electric boat at speed off a rocky coast" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2">Electric Boat Range Algorithm</h3>
+          <h3 class="text-xl font-bold mb-2">Range for electric boats</h3>
           <p>ML-driven range calculation system built during a prior engineering role in the electric marine industry, integrating the Google Maps API for route and battery-aware range estimation.</p>
         </div>
         <div>
@@ -61,7 +61,7 @@
             <source srcset="/images/optimized/desktop/hands.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/hands.webp" alt="Hand holding a cactus on a stick against a pink wall" class="w-full h-full object-cover object-[center_80%]">
           </picture>
-          <h3 class="text-xl font-bold mb-2">Computer Vision Model Development</h3>
+          <h3 class="text-xl font-bold mb-2">Reading hand gestures</h3>
           <p>Hand-gesture frame extraction and dataset segmentation used to train a computer vision model for gesture recognition.</p>
         </div>
         <div>
@@ -70,7 +70,7 @@
             <source srcset="/images/optimized/desktop/homes.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/homes.webp" alt="Row of brightly painted houses" class="w-full h-full object-cover object-[center_25%]">
           </picture>
-          <h3 class="text-xl font-bold mb-2">AI Agents for Real Estate</h3>
+          <h3 class="text-xl font-bold mb-2">House hunting, automated</h3>
           <p>Property recommendation engine aggregating Sweden's largest real estate sites through automated agent workflows.</p>
         </div>
         <div>
@@ -79,7 +79,7 @@
             <source srcset="/images/optimized/desktop/xs1sea.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/xs1sea.webp" alt="Two people on an electric boat at sunset" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2">EV Fleet Management App</h3>
+          <h3 class="text-xl font-bold mb-2">Monitoring an electric fleet</h3>
           <p>In-house infotainment and monitoring system built during a prior engineering role, replacing a third-party vendor platform.</p>
         </div>
       </div>
