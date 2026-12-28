@@ -445,9 +445,7 @@
           <p class="definition-gloss">Having or being an irregular or asymmetrical shape or design.</p>
         </div>
 
-        <p class="body-copy">Our logo is Alvar Aalto's Stool 60. In 1933, Aalto and the joiner Otto Korhonen worked out how to bend solid birch into a leg that screws straight to the seat, with no frame or joints to hold it.</p>
-
-        <p class="statement">A simple answer to a hard problem, done so well it has barely changed since. That is the standard we hold our work to.</p>
+        <p class="body-copy">Our logo is Alvar Aalto's Stool 60. In 1933, Aalto and the joiner Otto Korhonen worked out how to bend solid birch into a leg that screws straight to the seat, with no frame or joints to hold it. A simple answer to a hard problem, done so well it has barely changed since. That is the standard we hold our work to.</p>
       </div>
 
       <div class="shrink-0 md:order-first md:w-[38%] lg:w-[36%]">
@@ -531,19 +529,11 @@
     opacity: 0.75;
   }
 
+  /* About 65 characters a line, the comfortable range for reading */
   .body-copy {
+    max-width: 65ch;
     font-size: 1.0625rem;
     line-height: 1.6;
-  }
-
-  /* The thesis of the page, previously the tail of an 84-word block. */
-  .statement {
-    font-size: 1.25rem;
-    line-height: 1.45;
-    letter-spacing: -0.01em;
-    padding-top: 1.5rem;
-    border-top: 0.0625rem solid rgba(34, 34, 34, 0.15);
-    margin-top: 1.5rem;
   }
 
   .form-field {
