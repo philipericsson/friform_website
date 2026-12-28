@@ -18,24 +18,14 @@
   let recaptchaContainer: HTMLElement | null = null;
 
   // Define callback functions for reCAPTCHA
+  // The button stays ink and clickable throughout. Sending before the box is
+  // ticked shows a message saying so, rather than a grayed-out button.
   const onRecaptchaVerified = () => {
     submitDisabled = false;
-    
-    // Find the submit button and update its appearance
-    const submitButton = document.querySelector('button[type="submit"]') as HTMLButtonElement;
-    if (submitButton) {
-      submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
-    }
   };
-  
+
   const onRecaptchaExpired = () => {
     submitDisabled = true;
-    
-    // Find the submit button and update its appearance
-    const submitButton = document.querySelector('button[type="submit"]') as HTMLButtonElement;
-    if (submitButton) {
-      submitButton.classList.add('opacity-50', 'cursor-not-allowed');
-    }
   };
   
   const onRecaptchaError = () => {
@@ -241,40 +231,10 @@
   </div>
 </div>
 
-<section class="bg-light py-24 md:py-32">
-  <div class="container mx-auto px-4">
-    <div class="flex flex-col gap-12 md:flex-row md:items-center md:gap-16">
-      <div class="md:flex-1">
-        <p class="section-label">The name</p>
-
-        <div class="definition">
-          <p class="definition-word"><span class="definition-headword">Fri form</span> <span class="definition-tag">[Swedish]</span></p>
-          <p class="definition-gloss">Having or being an irregular or asymmetrical shape or design.</p>
-        </div>
-
-        <p class="body-copy">In 1933, Finnish architect Alvar Aalto and furniture maker Otto Korhonen solved a technical problem: how to bend solid wood into a leg cheap enough to mass-produce. Their solution, slicing the wood into thin strips and gluing it back together as it bent, became the L-leg, the foundation of Aalto's Stool 60, a design that hasn't needed to change in ninety years.</p>
-
-        <p class="statement">That pairing, technical rigor and design worth living with, is so central to Friform's philosophy that we built our logo around it.</p>
-      </div>
-
-      <div class="shrink-0 md:order-first md:w-[38%] lg:w-[36%]">
-        <img
-          src="/brand/stool-engraving.svg"
-          alt="Line drawing of Alvar Aalto's three-legged Stool 60, the object the Friform logo is drawn from"
-          width="1035"
-          height="1215"
-          class="mx-auto h-auto w-full max-w-[15rem] md:max-w-none"
-          loading="lazy"
-        />
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="bg-gray py-24 md:py-32">
+<section id="say-hello" class="bg-gray py-24 md:py-32">
   <div class="container mx-auto px-4">
     <div class="grid gap-12 md:grid-cols-[38%_minmax(0,1fr)] md:gap-16 lg:grid-cols-[36%_minmax(0,1fr)]">
-      <h2 class="heading">
+      <h2 class="display">
         SAY<br />
         HELLO.
       </h2>
@@ -359,7 +319,7 @@
                     // Re-enable button
                     if (submitButton) {
                       submitButton.disabled = false;
-                      submitButton.textContent = 'Send Message';
+                      submitButton.textContent = 'Send message';
                     }
                   })
                   .catch((error: unknown) => {
@@ -398,7 +358,7 @@
                     // Re-enable button
                     if (submitButton) {
                       submitButton.disabled = false;
-                      submitButton.textContent = 'Send Message';
+                      submitButton.textContent = 'Send message';
                     }
                   });
               }}
@@ -463,10 +423,9 @@
               
               <button 
                 type="submit" 
-                class="button button-primary {submitDisabled ? 'opacity-50 cursor-not-allowed' : ''}"
-                disabled={submitDisabled}
+                class="button button-primary"
               >
-                Send Message
+                Send message
               </button>
             </form>
           {/if}
@@ -474,6 +433,37 @@
     </div>
   </div>
 </section>
+
+<section class="bg-light py-24 md:py-32">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-col gap-12 md:flex-row md:items-center md:gap-16">
+      <div class="md:flex-1">
+        <p class="section-label">The name</p>
+
+        <div class="definition">
+          <p class="definition-word"><span class="definition-headword">Fri form</span> <span class="definition-tag">[Swedish]</span></p>
+          <p class="definition-gloss">Having or being an irregular or asymmetrical shape or design.</p>
+        </div>
+
+        <p class="body-copy">Our logo is Alvar Aalto's Stool 60. In 1933, Aalto and the joiner Otto Korhonen worked out how to bend solid birch into a leg that screws straight to the seat, with no frame or joints to hold it.</p>
+
+        <p class="statement">A simple answer to a hard problem, done so well it has barely changed since. That is the standard we hold our work to.</p>
+      </div>
+
+      <div class="shrink-0 md:order-first md:w-[38%] lg:w-[36%]">
+        <img
+          src="/brand/stool-engraving.svg"
+          alt="Line drawing of Alvar Aalto's three-legged Stool 60, the object the Friform logo is drawn from"
+          width="1035"
+          height="1215"
+          class="mx-auto h-auto w-full max-w-[15rem] md:max-w-none"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <style>
   /* Small tracked label, the device that gives each column a start point. Both
