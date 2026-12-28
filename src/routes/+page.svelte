@@ -30,7 +30,7 @@
         FRIFORM. <span class="text-lg md:text-2xl lg:text-3xl font-normal italic opacity-90">[SV]</span>
       </h1>
       <a
-        href="/contact"
+        href="/contact#say-hello"
         class="button button-primary"
       >
         Get in touch
