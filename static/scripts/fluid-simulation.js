@@ -989,6 +989,20 @@ multipleSplats(Math.floor(Math.random() * 7) + 12);
 let lastUpdateTime = Date.now();
 let colorUpdateTimer = 0.0;
 
+// Phones get no pointer input (touch scrolls the page), so without this the
+// opening burst fades to white paper within seconds. A small splash every
+// couple of seconds keeps the ink moving. Desktop paints with the mouse instead.
+const DRIP_EVERY = 1.1;
+let dripTimer = 0.0;
+
+function drip (dt) {
+    if (!isTouchPrimaryDevice) return;
+    dripTimer += dt;
+    if (dripTimer < DRIP_EVERY) return;
+    dripTimer = 0.0;
+    multipleSplats(Math.random() < 0.5 ? 2 : 3);
+}
+
 // With reduced motion on, show one finished frame of the art instead of moving it.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let heroVisible = true;
@@ -1042,6 +1056,7 @@ function update () {
     if (resizeCanvas())
         initFramebuffers();
     updateColors(dt);
+    drip(dt);
     applyInputs();
     if (!config.PAUSED)
         step(dt);
@@ -1442,8 +1457,7 @@ window.addEventListener('mouseup', () => {
 // scroll the page. Capturing that gesture for the fluid effect (and blocking
 // the scroll with preventDefault) fights the single most basic interaction on
 // the page, so touch input is left alone entirely and native scroll always
-// wins. Mobile still gets the initial splat burst on load, it just won't
-// respond to touch after that.
+// wins. Mobile gets the opening burst and then the steady drip above instead.
 if (!isTouchPrimaryDevice) {
 canvas.addEventListener('touchstart', e => {
     e.preventDefault();
