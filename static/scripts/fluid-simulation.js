@@ -989,57 +989,6 @@ multipleSplats(Math.floor(Math.random() * 7) + 12);
 let lastUpdateTime = Date.now();
 let colorUpdateTimer = 0.0;
 
-// Phones get no pointer input (touch scrolls the page), so without this the
-// opening burst fades to white paper within seconds. Instead, one invisible
-// brush drifts slowly across the hero in a long, gently curving stroke, laying
-// down fine capped marks with very little push, so the ink is drawn rather than
-// thrown. Desktop paints with the real mouse instead.
-const BRUSHES = 1;          // how many drift at once
-const BRUSH_SPEED = 0.12;   // screen widths a second
-const BRUSH_TURN = 0.7;     // how much a brush can curve, radians a second
-const BRUSH_LIFE = [6, 9];  // seconds, shortest and longest
-let brushes = [];
-
-function newBrush () {
-    return {
-        x: 0.1 + Math.random() * 0.8,
-        y: 0.1 + Math.random() * 0.8,
-        heading: Math.random() * Math.PI * 2,
-        turn: (Math.random() - 0.5) * 2 * BRUSH_TURN,
-        life: BRUSH_LIFE[0] + Math.random() * (BRUSH_LIFE[1] - BRUSH_LIFE[0]),
-        travelled: 0,
-        color: generateColor()
-    };
-}
-
-function drip (dt) {
-    if (!isTouchPrimaryDevice) return;
-    brushes = brushes.filter(b => b.life > 0);
-    // Stagger new brushes so they do not all start and stop together
-    if (brushes.length < BRUSHES && Math.random() < dt * 1.5)
-        brushes.push(newBrush());
-
-    const aspectRatio = canvas.width / canvas.height;
-    // Half a hovering mouse's push: the stroke is laid down rather than thrown
-    const force = config.SPLAT_FORCE * config.HOVER_FORCE * 0.5;
-    brushes.forEach(b => {
-        b.life -= dt;
-        b.heading += b.turn * dt;
-        const stepX = Math.cos(b.heading) * BRUSH_SPEED * dt / aspectRatio;
-        const stepY = Math.sin(b.heading) * BRUSH_SPEED * dt;
-        b.x += stepX;
-        b.y += stepY;
-        // Steer back in at the edges
-        if (b.x < 0.05 || b.x > 0.95 || b.y < 0.05 || b.y > 0.95)
-            b.heading = Math.atan2(0.5 - b.y, (0.5 - b.x) * aspectRatio);
-        b.travelled += Math.hypot(stepX * aspectRatio, stepY);
-        if (b.travelled < config.SPLAT_SPACING) return;
-        b.travelled = 0;
-        splat(b.x, b.y, correctDeltaX(stepX) * force, correctDeltaY(stepY) * force, b.color,
-              config.POINTER_SPLAT_RADIUS, config.POINTER_DYE_CEILING);
-    });
-}
-
 // With reduced motion on, show one finished frame of the art instead of moving it.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let heroVisible = true;
@@ -1093,7 +1042,6 @@ function update () {
     if (resizeCanvas())
         initFramebuffers();
     updateColors(dt);
-    drip(dt);
     applyInputs();
     if (!config.PAUSED)
         step(dt);
@@ -1432,10 +1380,6 @@ function correctRadius (radius) {
 }
 
 const isTouchPrimaryDevice = window.matchMedia('(pointer: coarse)').matches;
-// With one slow brush instead of a mouse, ink has to linger for the stroke to
-// read as a long line rather than a short comet. On desktop it fades in about a
-// second, so fresh mouse marks stay crisp.
-if (isTouchPrimaryDevice) config.DENSITY_DISSIPATION = 0.3;
 
 // Listening on the hero rather than the canvas: the headline's call-to-action
 // sits above the canvas with pointer-events enabled, and binding to the canvas
@@ -1498,7 +1442,8 @@ window.addEventListener('mouseup', () => {
 // scroll the page. Capturing that gesture for the fluid effect (and blocking
 // the scroll with preventDefault) fights the single most basic interaction on
 // the page, so touch input is left alone entirely and native scroll always
-// wins. Mobile gets the opening burst and then the steady drip above instead.
+// wins. Mobile still gets the initial splat burst on load, it just won't
+// respond to touch after that.
 if (!isTouchPrimaryDevice) {
 canvas.addEventListener('touchstart', e => {
     e.preventDefault();
