@@ -19,6 +19,6 @@
 	<meta property="og:image" content={image} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="FRIFORM. Built like engineers. Made like artists." />
+	<meta property="og:image:alt" content="FRIFORM. Engineered art. Artful engineering." />
 	<meta name="twitter:card" content="summary_large_image" />
 </svelte:head>

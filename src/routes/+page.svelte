@@ -16,7 +16,7 @@
 
 <Seo
   title="FRIFORM | Where engineering meets art"
-  description="Friform is a New York studio where engineering meets art. Built like engineers, made like artists."
+  description="Friform is a New York studio where engineering meets art. Engineered art, artful engineering."
   path="/"
 />
 
@@ -43,8 +43,8 @@
   <div class="container mx-auto px-4">
     <div>
       <h2 class="heading mb-16">
-        Built like engineers.<br />
-        Made like artists.
+        Engineered art.<br />
+        Artful engineering.
       </h2>
 
       <!-- Project showcases -->
