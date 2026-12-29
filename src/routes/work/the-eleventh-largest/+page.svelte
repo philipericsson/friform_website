@@ -176,22 +176,25 @@
 		<div>
 			<h3>About the project</h3>
 			<p>
-				Friform, 2026. A noncommercial research project, made with FLUX.2 klein, an open-source
-				image model, and trained on a MacBook Pro.
+				Made with FLUX.2 klein, an open-source image model, and trained on a MacBook Pro.
 			</p>
 			<p>
 				The pictures labeled 2026 are made by a model. They are not works by Hilma af Klint, and the
 				project has no connection to the Hilma af Klint Foundation.
 			</p>
-			<p>
-				<!-- The Work page lives at /work/, and resolve() has no form with the trailing slash -->
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-				<a href={`${resolve('/work')}/`} class="font-bold underline underline-offset-4">
-					All projects
-				</a>
-			</p>
 		</div>
 	</section>
+</div>
+
+<div class="border-t border-dark/15">
+	<div class="container mx-auto px-4 py-10 flex flex-col md:flex-row md:items-baseline md:justify-between gap-4">
+		<p class="max-w-prose text-pretty">
+			The Eleventh Largest is a noncommercial research project by Friform, made in 2026.
+		</p>
+		<!-- The Work page lives at /work/, and resolve() has no form with the trailing slash -->
+		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+		<a href={`${resolve('/work')}/`} class="font-bold underline underline-offset-4 shrink-0">All projects</a>
+	</div>
 </div>
 
 <style>
