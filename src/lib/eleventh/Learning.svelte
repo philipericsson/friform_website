@@ -175,10 +175,19 @@
 	}
 
 	.sentence {
-		font-size: clamp(22px, 2.1vw, 32px);
-		line-height: 1.28;
-		letter-spacing: -0.02em;
+		font-size: clamp(24px, 3vw, 48px);
+		line-height: 1.16;
+		letter-spacing: -0.03em;
 		font-weight: 500;
+		text-wrap: pretty;
+	}
+
+	/* Side by side, the sentence leads and the picture hangs under the text it belongs to */
+	@media (min-width: 861px) {
+		.pair figure {
+			order: 2;
+			max-width: 560px;
+		}
 	}
 
 	.strip {

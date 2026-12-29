@@ -21,7 +21,7 @@
 		{
 			name: 'Kept aside',
 			roles: ['test'],
-			note: 'Three of The Ten Largest that no version was trained on. We used them to measure how close each version came.'
+			note: 'Three of The Ten Largest that no version was trained on. Compared with them by a computer, the model with her came closer than the model without her in all 12 pictures we tested.'
 		}
 	];
 

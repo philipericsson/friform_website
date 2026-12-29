@@ -155,46 +155,17 @@
 	</section>
 
 	<Collection />
-
-	<section class="notes">
-		<div>
-			<h3>What we measured</h3>
-			<p>
-				A computer compared twelve pictures from each model with three of her paintings that no
-				model had studied. The model without her came closer than the untouched one in 6 of 12. The
-				model with her came closer than the one without in 12 of 12.
-			</p>
-			<p>
-				That measures how alike pictures look, not who influenced whom, and twelve pictures is a
-				small test.
-			</p>
-			<p>
-				The model we started from may have seen her work before. But when we asked it for a painting
-				by Hilma af Klint, by name, it painted nothing like hers.
-			</p>
-		</div>
-		<div>
-			<h3>About the project</h3>
-			<p>
-				Made with FLUX.2 klein, an open-source image model, and trained on a MacBook Pro.
-			</p>
-			<p>
-				The pictures labeled 2026 are made by a model. They are not works by Hilma af Klint, and the
-				project has no connection to the Hilma af Klint Foundation.
-			</p>
-		</div>
-	</section>
 </div>
 
-<div class="border-t border-dark/15">
-	<div class="container mx-auto px-4 py-10 flex flex-col md:flex-row md:items-baseline md:justify-between gap-4">
-		<p class="max-w-prose text-pretty">
-			The Eleventh Largest is a noncommercial research project by Friform, made in 2026.
-		</p>
-		<!-- The Work page lives at /work/, and resolve() has no form with the trailing slash -->
-		<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-		<a href={`${resolve('/work')}/`} class="font-bold underline underline-offset-4 shrink-0">All projects</a>
-	</div>
+<div class="container mx-auto px-4 py-10 flex flex-col md:flex-row md:items-baseline md:justify-between gap-4">
+	<p class="max-w-prose text-pretty">
+		A noncommercial research project, made with FLUX.2 klein and trained on a MacBook Pro. The
+		pictures labeled 2026 are by our models, not by Hilma af Klint. Not connected to the Hilma af
+		Klint Foundation.
+	</p>
+	<!-- The Work page lives at /work/, and resolve() has no form with the trailing slash -->
+	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+	<a href={`${resolve('/work')}/`} class="font-bold underline underline-offset-4 shrink-0">All projects</a>
 </div>
 
 <style>
@@ -322,24 +293,8 @@
 		margin-top: 20px;
 	}
 
-	.notes {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 48px var(--gap);
-	}
-
-	.notes h3 {
-		margin-bottom: 0.6em;
-		font-size: clamp(22px, 1.9vw, 28px);
-	}
-
-	.notes p + p {
-		margin-top: 0.8em;
-	}
-
 	@media (max-width: 860px) {
-		.ask,
-		.notes {
+		.ask {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
