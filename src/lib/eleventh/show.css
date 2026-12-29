@@ -1,0 +1,113 @@
+/* Type and spacing shared by every part of The Eleventh Largest */
+.eleventh {
+	/* The site's container, so the page lines up with the menu and the logo */
+	--inner: calc(100vw - 2rem);
+	--gut: calc(50% - var(--inner) / 2);
+	--soft: #5c5c5c;
+	--yellow: #fbd644;
+	--gap: clamp(36px, 6vw, 96px);
+	font-size: 1.125rem;
+	line-height: 1.55;
+	overflow-x: clip;
+}
+
+@media (min-width: 640px) {
+	.eleventh {
+		--inner: 608px;
+	}
+}
+@media (min-width: 768px) {
+	.eleventh {
+		--inner: 736px;
+	}
+}
+@media (min-width: 1024px) {
+	.eleventh {
+		--inner: 992px;
+	}
+}
+@media (min-width: 1280px) {
+	.eleventh {
+		--inner: 1248px;
+	}
+}
+@media (min-width: 1536px) {
+	.eleventh {
+		--inner: 1504px;
+	}
+}
+
+.eleventh section {
+	padding: clamp(72px, 11vw, 168px) var(--gut);
+}
+
+.eleventh img {
+	width: 100%;
+	height: auto;
+}
+
+.eleventh h1,
+.eleventh h2 {
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	line-height: 1.04;
+	text-wrap: balance;
+}
+
+.eleventh h2 {
+	font-size: clamp(34px, 4.6vw, 68px);
+}
+
+.eleventh h3 {
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+}
+
+.eleventh .lead {
+	font-size: clamp(20px, 1.75vw, 25px);
+	line-height: 1.45;
+	max-width: 34em;
+}
+
+.eleventh .lead + .lead {
+	margin-top: 1em;
+}
+
+.eleventh .label {
+	font-size: 15px;
+	line-height: 1.45;
+	color: var(--soft);
+}
+
+.eleventh .label b {
+	display: block;
+	font-size: 16px;
+	color: #222;
+}
+
+.eleventh .art {
+	box-shadow:
+		0 1px 2px #0003,
+		0 14px 28px -8px #0000003d;
+}
+
+/* A section's heading on the left, its introduction on the right */
+.eleventh .top {
+	display: grid;
+	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+	gap: 24px var(--gap);
+	align-items: end;
+	margin-bottom: clamp(40px, 5vw, 80px);
+}
+
+@media (max-width: 860px) {
+	.eleventh .top {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.eleventh :focus-visible {
+	outline: 3px solid #2456a6;
+	outline-offset: 4px;
+}
