@@ -1,7 +1,8 @@
 <script lang="ts">
 	// The same opening, answered by the model before and after finetuning. It reads as one
-	// unit, top to bottom: the opening both were given, what each wrote, why it started with
+	// unit, top to bottom: the prompt both were given, what each wrote, why it started with
 	// that word, and the difference. Orange means one thing throughout: the word it picked.
+	// Pythia is not a chatbot: the prompt is only the opening words, which it continues.
 	import Choices from './Choices.svelte';
 	import Pill from './Pill.svelte';
 	import { ORANGE, SKY } from './colors';
@@ -27,7 +28,10 @@
 		}, 65);
 	}
 
-	const given = (r: Reply) => (r.given ? r.given[0].toUpperCase() + r.given.slice(1) : `“${r.opening}”`);
+	// A song line is described in brackets instead of quoted
+	const given = (r: Reply) => (r.given ? `[${r.given[0].toUpperCase()}${r.given.slice(1)}]` : r.opening);
+	// Shown faded in front of each reply, so it reads as a continuation of the prompt
+	const lead = (r: Reply) => (r.given ? '…' : r.opening);
 
 	const keyText = (r: Reply) => `The word it picked. The bars show the odds for ${r.about ?? 'the first word'}.`;
 
@@ -92,7 +96,7 @@
 
 {#snippet typing(when: 'before' | 'after')}
 	<p class="wrote">
-		<span class="lead" aria-hidden="true">…</span>{parts[when].start}{#if parts[when].word !== undefined}<mark
+		<span class="lead">{lead(reply)}</span>{parts[when].start}{#if parts[when].word !== undefined}<mark
 				>{#if parts[when].newline}↵{/if}{parts[when].word}</mark
 			>{parts[when].rest}{/if}
 	</p>
@@ -100,7 +104,7 @@
 
 {#snippet wrote(when: 'before' | 'after')}
 	{#snippet visible()}{@render typing(when)}{/snippet}
-	{@render stack(REPLIES.map((r) => `…↵${r[when]}`), 'wrote', visible)}
+	{@render stack(REPLIES.map((r) => `${lead(r)}↵${r[when]}`), 'wrote', visible)}
 {/snippet}
 
 {#snippet odds(when: 'before' | 'after')}
@@ -131,9 +135,11 @@
 					>
 				{/each}
 			</Choices>
-			<p class="label">Both versions were given</p>
-			{#snippet quote()}<p class="quote">{given(reply)}</p>{/snippet}
-			{@render stack(REPLIES.map(given), 'quote', quote)}
+			<p class="label">The prompt</p>
+			<!-- A cursor after the words, so they read as text waiting to be continued -->
+			{#snippet quote()}<p class="quote">{given(reply)}<span class="cursor" aria-hidden="true"></span></p>{/snippet}
+			{@render stack(REPLIES.map((r) => `${given(r)} ▌`), 'quote', quote)}
+			<p class="note">Both versions got only these words, no instructions. Each one’s job is to guess what comes next.</p>
 		</div>
 	</div>
 
@@ -217,6 +223,30 @@
 		line-height: 1.3;
 		letter-spacing: -0.02em;
 		text-wrap: balance;
+	}
+
+	.cursor {
+		display: inline-block;
+		width: 0.08em;
+		height: 1em;
+		margin-left: 0.1em;
+		vertical-align: -0.12em;
+		background: currentColor;
+		animation: blink 1.1s steps(1) infinite;
+	}
+
+	@keyframes blink {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	.note {
+		max-width: 60ch;
+		margin-top: 0.75rem;
+		font-size: 0.875rem;
+		line-height: 1.45;
+		opacity: 0.7;
 	}
 
 	/* Two columns at every size, so that a new opening changes both in view */
@@ -405,6 +435,10 @@
 			font-size: clamp(1.75rem, 3vw, 2.5rem);
 		}
 
+		.note {
+			font-size: 1rem;
+		}
+
 		.grid-2 {
 			column-gap: clamp(3rem, 8vw, 8rem);
 		}
@@ -451,6 +485,10 @@
 	@media (prefers-reduced-motion: reduce) {
 		li::before {
 			transition: none;
+		}
+
+		.cursor {
+			animation: none;
 		}
 	}
 </style>
