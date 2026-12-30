@@ -1,18 +1,12 @@
 <script lang="ts">
-	// Strings over a record. They can be plucked with a cursor or a finger.
+	// A photograph seen through the bars of a sound meter. The gaps between the bars are
+	// strings, which can be plucked with a cursor or a finger.
 	import { untrack } from 'svelte';
-	import { ORANGE, PINK, RED, SKY } from './colors';
+	import type { Snippet } from 'svelte';
+
+	let { title }: { title: Snippet } = $props();
 
 	type Str = { a: number; t: number; heard: number };
-	const RINGS: [number, string][] = [
-		[1, '#fff'],
-		[0.93, PINK],
-		[0.76, '#fff'],
-		[0.72, ORANGE],
-		[0.5, RED],
-		[0.34, '#fff'],
-		[0.045, '#000']
-	];
 	const NOTES = [0, 3, 5, 7, 10];
 
 	let sound = $state(false);
@@ -46,12 +40,20 @@
 		source.start();
 	}
 
+	// The height of each bar at rest
+	const level = (i: number) => {
+		const wave = 70 + 22 * Math.sin(i * 0.9 + 1) * Math.cos(i * 0.37) + 16 * Math.sin(i * 2.3);
+		return Math.max(38, Math.min(100, wave)) / 100;
+	};
+
 	function instrument(canvas: HTMLCanvasElement) {
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 		const g = canvas.getContext('2d')!;
 		// A wave runs across the strings on arrival, to show that they move
 		let strum = !reduced;
 		let strings: Str[] = [];
+		const photo = new Image();
+		photo.src = '/images/spittin-bars/52nd-street-at-night.webp';
 		let visible = false;
 		let request = 0;
 		let last = 0;
@@ -69,7 +71,7 @@
 			}
 			g.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-			const count = width < 700 ? 21 : 45;
+			const count = width < 700 ? 21 : 40;
 			if (strings.length !== count) {
 				strings = Array.from({ length: count }, (_, i) => ({
 					a: strum ? 9 : 0,
@@ -80,33 +82,50 @@
 			}
 			let moving = false;
 
-			g.fillStyle = SKY;
-			g.fillRect(0, 0, width, height);
-			const radius = Math.min(width * 0.44, height * 0.46);
-			RINGS.forEach(([size, color]) => {
-				g.fillStyle = color;
-				g.beginPath();
-				g.arc(width / 2, height / 2, radius * size, 0, 7);
-				g.fill();
-			});
-
 			const gap = width / count;
-			strings.forEach((string, i) => {
-				const x = (i + 0.5) * gap;
-				const thick = 1.6 + 3.2 * (1 - i / count);
+			const half = Math.min(9, Math.max(3, width * 0.0055)) / 2;
+			// How far each string is from its place, halfway down, and how hard it still swings
+			const swings = strings.map((string, i) => {
 				string.t += dt;
 				// A negative time means this string is still waiting for its turn
 				const swing = string.t < 0 ? 0 : string.a * Math.exp(-string.t * 1.9);
 				if (string.t >= 0 && Math.abs(swing) < 0.25) string.a = 0;
 				else moving = true;
-
-				const bend = swing * Math.cos(string.t * (34 + i * 0.5));
-				g.lineWidth = thick;
-				g.beginPath();
-				g.moveTo(x, -2);
-				g.quadraticCurveTo(x + bend * 2, height / 2, x, height + 2);
-				g.stroke();
+				return { bend: swing * Math.cos(string.t * (34 + i * 0.5)), force: Math.abs(swing) };
 			});
+
+			g.clearRect(0, 0, width, height);
+			if (photo.complete && photo.naturalWidth) {
+				g.save();
+				g.beginPath();
+				for (let i = 0; i < count; i++) {
+					const left = i ? swings[i - 1].bend : 0;
+					const right = i < count - 1 ? swings[i].bend : 0;
+					// A plucked bar jumps up, like the meter on a stereo
+					const rest = level(i);
+					const tall = rest + (1 - rest) * Math.min(1, swings[i].force / 14);
+					const top = height * (1 - tall) * 0.62;
+					const bottom = height - height * (1 - tall) * 0.38;
+					const curve = (y: number) => 4 * (y / height) * (1 - y / height);
+					const STEPS = 10;
+					g.moveTo(i * gap + half + left * curve(top), top);
+					for (let n = 1; n <= STEPS; n++) {
+						const y = top + ((bottom - top) * n) / STEPS;
+						g.lineTo(i * gap + half + left * curve(y), y);
+					}
+					for (let n = STEPS; n >= 0; n--) {
+						const y = top + ((bottom - top) * n) / STEPS;
+						g.lineTo((i + 1) * gap - half + right * curve(y), y);
+					}
+					g.closePath();
+				}
+				g.clip();
+				const scale = Math.max(width / photo.naturalWidth, height / photo.naturalHeight);
+				const w = photo.naturalWidth * scale;
+				const h = photo.naturalHeight * scale;
+				g.drawImage(photo, (width - w) / 2, (height - h) / 2, w, h);
+				g.restore();
+			}
 
 			request = moving && visible ? requestAnimationFrame(draw) : 0;
 		}
@@ -137,7 +156,7 @@
 				const [from, to] = pointer < x ? [pointer, x] : [x, pointer];
 				const speed = x - pointer;
 				strings.forEach((_, i) => {
-					const at = ((i + 0.5) * bounds.width) / strings.length;
+					const at = ((i + 1) * bounds.width) / strings.length;
 					if (at > from && at <= to) pluck(i, speed * 0.9 + Math.sign(speed) * 7);
 				});
 			}
@@ -159,6 +178,7 @@
 			wake();
 		});
 		onscreen.observe(canvas);
+		photo.addEventListener('load', wake);
 		const resized = new ResizeObserver(() => wake());
 		resized.observe(canvas);
 
@@ -166,6 +186,7 @@
 			cancelAnimationFrame(request);
 			onscreen.disconnect();
 			resized.disconnect();
+			photo.removeEventListener('load', wake);
 			canvas.removeEventListener('pointermove', move);
 			canvas.removeEventListener('pointerdown', press);
 			canvas.removeEventListener('pointerleave', leave);
@@ -175,11 +196,16 @@
 	}
 </script>
 
-<section class="hero" style:--sky={SKY} aria-label="Strings over a record">
+<section
+	class="hero"
+	data-clear-header
+	aria-label="52nd Street in New York at night in 1948, seen through bars you can play like strings"
+>
 	<canvas {@attach (canvas) => untrack(() => instrument(canvas))}></canvas>
-	<div class="buttons container mx-auto px-4">
+	<div class="under">
+		{@render title()}
 		<!-- The label stays the same: aria-pressed says whether sound is on -->
-		<button type="button" class="sound" aria-pressed={sound} onclick={toggleSound}>
+		<button type="button" aria-pressed={sound} onclick={toggleSound}>
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				<path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" stroke="none" />
 				{#if sound}
@@ -194,45 +220,38 @@
 </section>
 
 <style>
+	/* The menu sits on the same yellow */
 	.hero {
-		position: relative;
-		height: clamp(440px, calc(100svh - var(--header-h)), 820px);
-		overflow: hidden;
-		background: var(--sky);
+		margin-top: calc(-1 * var(--header-h));
+		padding-top: var(--header-h);
+		background: var(--yellow);
 	}
 
 	canvas {
-		position: absolute;
-		inset: 0;
+		display: block;
 		width: 100%;
-		height: 100%;
+		/* The strings, the title and the button all fit in one view */
+		height: clamp(
+			300px,
+			min(43vw, 100svh - var(--header-h) - var(--inner) * 0.143 - 9.5rem),
+			760px
+		);
 		touch-action: pan-y;
 	}
 
-	.buttons {
-		position: absolute;
-		inset: auto 0 clamp(1rem, 3vw, 2rem);
-		display: flex;
-		gap: 0.5rem;
-		pointer-events: none;
+	.under {
+		padding: clamp(18px, 2vw, 32px) var(--gut) clamp(24px, 3vw, 48px);
 	}
 
 	button {
-		min-height: 44px;
-		padding: 0.5rem 1.25rem;
-		border: 2px solid #fff;
-		background: #fff;
-		color: #000;
-		font-size: 1.0625rem;
-		font-weight: 600;
-		line-height: 1.5rem;
-		pointer-events: auto;
-	}
-
-	.sound {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
+		min-height: 44px;
+		margin-top: clamp(16px, 2vw, 28px);
+		padding: 0 1.125rem;
+		border: 2px solid var(--ink);
+		font-weight: 600;
 	}
 
 	svg {
@@ -244,12 +263,11 @@
 	}
 
 	button[aria-pressed='true'] {
-		background: #000;
-		color: #fff;
+		background: var(--ink);
+		color: var(--on);
 	}
 
 	button:focus-visible {
-		outline: 3px solid #000;
-		outline-offset: 3px;
+		outline-color: var(--ink);
 	}
 </style>

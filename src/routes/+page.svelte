@@ -90,9 +90,9 @@
         </div>
         <div class="group relative">
           <picture class="block aspect-video mb-4">
-            <source srcset="/images/optimized/mobile/cocktail-mobile.webp" media="(max-width: 767px)" type="image/webp">
-            <source srcset="/images/optimized/desktop/cocktail.webp" media="(min-width: 768px)" type="image/webp">
-            <img src="/images/optimized/desktop/cocktail.webp" alt="Orange slice in a glass of pink drink against a blue background" class="w-full h-full object-cover">
+            <source srcset="/images/optimized/mobile/spittin-bars-mobile.webp" media="(max-width: 767px)" type="image/webp">
+            <source srcset="/images/optimized/desktop/spittin-bars.webp" media="(min-width: 768px)" type="image/webp">
+            <img src="/images/optimized/desktop/spittin-bars.webp" alt="New York’s 52nd Street at night in 1948, seen through the bars of a sound meter on yellow" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold mb-2">Is creativity only human?</h3>
           <p>Spittin’ Bars finetuned Pythia, an open-source language model, on a dataset of song lyrics to find out.</p>

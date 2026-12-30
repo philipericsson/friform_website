@@ -1,11 +1,8 @@
 <script lang="ts">
-	// The same opening, answered by the model before and after finetuning. It reads as one
-	// unit, top to bottom: the prompt both were given, what each wrote, why it started with
-	// that word, and the difference. Orange means one thing throughout: the word it picked.
-	// Pythia is not a chatbot: the prompt is only the opening words, which it continues.
-	import Choices from './Choices.svelte';
-	import Pill from './Pill.svelte';
-	import { ORANGE, SKY } from './colors';
+	// The same opening, answered by the model before and after finetuning. Choose one from the
+	// list and both replies write themselves, over the odds each version gave the first word.
+	// Yellow means one thing throughout: the word it picked.
+	// Pythia is not a chatbot: the opening is only a few words, which it continues.
 	import type { Snippet } from 'svelte';
 	import { REPLIES, type Reply } from './replies';
 
@@ -28,12 +25,10 @@
 		}, 65);
 	}
 
-	// A song line is described in brackets instead of quoted
-	const given = (r: Reply) => (r.given ? `[${r.given[0].toUpperCase()}${r.given.slice(1)}]` : r.opening);
-	// Shown faded in front of each reply, so it reads as a continuation of the prompt
-	const lead = (r: Reply) => (r.given ? '…' : r.opening);
-
-	const keyText = (r: Reply) => `The word it picked. The bars show the odds for ${r.about ?? 'the first word'}.`;
+	// Shown faded in front of each reply, so it reads as a continuation. A song line is
+	// described in brackets instead of quoted.
+	const lead = (r: Reply, text: string) =>
+		r.given ? `[${r.given[0].toUpperCase()}${r.given.slice(1)}]${/^[,\s]/.test(text) ? '' : ' '}` : r.opening;
 
 	const percent = (n: number) => (n < 1 ? '<1%' : `${Math.round(n)}%`);
 
@@ -79,10 +74,6 @@
 	}
 </script>
 
-{#snippet step(n: number, label: string)}
-	<p class="step"><span aria-hidden="true">{n}</span>{label}</p>
-{/snippet}
-
 <!-- Every possible text sits invisibly in the same spot, so the box is always as tall as the
      longest one, at any width. Nothing below moves while a reply types or the opening changes. -->
 {#snippet stack(texts: string[], className: string, visible: Snippet)}
@@ -94,192 +85,154 @@
 	</div>
 {/snippet}
 
-{#snippet typing(when: 'before' | 'after')}
-	<p class="wrote">
-		<span class="lead">{lead(reply)}</span>{parts[when].start}{#if parts[when].word !== undefined}<mark
-				>{#if parts[when].newline}↵{/if}{parts[when].word}</mark
-			>{parts[when].rest}{/if}
+{#snippet version(when: 'before' | 'after', name: string)}
+	<div class={['side', when]}>
+		<div>
+			<h3>{name}</h3>
+			{#snippet typing()}
+				<p class="wrote">
+					<span class="lead">{lead(reply, reply[when])}</span>{parts[when].start}{#if parts[when].word !== undefined}<mark
+							>{#if parts[when].newline}↵{/if}{parts[when].word}</mark
+						>{parts[when].rest}{/if}
+				</p>
+			{/snippet}
+			{@render stack(REPLIES.map((r) => `${lead(r, r[when])}↵${r[when]}`), 'wrote', typing)}
+		</div>
+		<ul>
+			{#each reply.odds as chance, i (i)}
+				<li>
+					<span class="level">
+						<strong>{percent(chance[when])}</strong>
+						<span
+							class={['meter', { picked: i === reply.picked[when] }]}
+							style:height="{Math.max(3, chance[when] * 4.8)}px"
+						></span>
+					</span>
+					<span class="word">{chance.word}</span>
+				</li>
+			{/each}
+		</ul>
+	</div>
+{/snippet}
+
+<div class="openings" role="group" aria-label="Openings">
+	{#each REPLIES as { opening }, i (opening)}
+		<button
+			type="button"
+			aria-pressed={i === current}
+			onclick={() => {
+				current = i;
+				type();
+			}}
+		>
+			<span aria-hidden="true">
+				{#if i === current}
+					<svg width="12" height="14" viewBox="0 0 14 16" fill="currentColor"><path d="M1 0v16l13-8z" /></svg>
+				{:else}{i + 1}{/if}
+			</span>
+			{opening}
+		</button>
+	{/each}
+</div>
+
+<div class="sides" {@attach whenSeen}>
+	{@render version('before', 'Before finetuning')}
+	{@render version('after', 'After finetuning')}
+</div>
+
+<div class="under">
+	{#snippet verdict()}<p class="verdict" aria-live="polite">{reply.verdict}</p>{/snippet}
+	{@render stack(REPLIES.map((r) => r.verdict), 'verdict', verdict)}
+	<p class="key">
+		The meters show the odds for {reply.about ?? 'the first word'}. The highlighted one is the word it
+		picked. Both versions got only these words, no instructions. The replies are real, cut off at 40
+		tokens, about 30 words. The only change is a line break where the finetuned model used a capital
+		to start a new line.
 	</p>
-{/snippet}
-
-{#snippet wrote(when: 'before' | 'after')}
-	{#snippet visible()}{@render typing(when)}{/snippet}
-	{@render stack(REPLIES.map((r) => `${lead(r)}↵${r[when]}`), 'wrote', visible)}
-{/snippet}
-
-{#snippet odds(when: 'before' | 'after')}
-	<ul>
-		<!-- A picked word with tiny odds still gets a sliver of orange you can see -->
-		{#each reply.odds as chance, i (i)}
-			<li class={{ picked: i === reply.picked[when] }} style:--share={i === reply.picked[when] ? Math.max(chance[when] / 50, 0.04) : chance[when] / 50}
-			>
-				<span>{chance.word}</span>
-				<span>{percent(chance[when])}</span>
-			</li>
-		{/each}
-	</ul>
-{/snippet}
-
-<div class="compare" style:--orange={ORANGE} style:--sky={SKY} {@attach whenSeen}>
-	<div class="band top">
-		<div class="container mx-auto px-4">
-			{@render step(1, 'Pick an opening')}
-			<Choices label="Openings">
-				{#each REPLIES as { opening }, i (opening)}
-					<Pill
-						pressed={i === current}
-						onclick={() => {
-							current = i;
-							type();
-						}}>{opening}</Pill
-					>
-				{/each}
-			</Choices>
-			<p class="label">The prompt</p>
-			<!-- A cursor after the words, so they read as text waiting to be continued -->
-			{#snippet quote()}<p class="quote">{given(reply)}<span class="cursor" aria-hidden="true"></span></p>{/snippet}
-			{@render stack(REPLIES.map((r) => `${given(r)} ▌`), 'quote', quote)}
-			<p class="note">Both versions got only these words, no instructions. Each one’s job is to guess what comes next.</p>
-		</div>
-	</div>
-
-	<div class="sides">
-		<div class="container mx-auto px-4 grid-2">
-			{@render step(2, 'What they wrote')}
-			<!-- The headings get their own row, so the replies start level even when one wraps -->
-			<h3 class="before">Before finetuning</h3>
-			<h3 class="after">After finetuning</h3>
-			<div class="side before">{@render wrote('before')}</div>
-			<div class="side after">{@render wrote('after')}</div>
-
-			<div class="why">
-				{@render step(3, 'Why that word')}
-				{#snippet key()}
-					<p class="key">
-						<span class="swatch" aria-hidden="true"></span>{keyText(reply)}
-					</p>
-				{/snippet}
-				{@render stack(REPLIES.map((r) => `■ ${keyText(r)}`), 'key', key)}
-			</div>
-			<div class="side before">{@render odds('before')}</div>
-			<div class="side after">{@render odds('after')}</div>
-		</div>
-	</div>
-
-	<div class="band bottom">
-		<div class="container mx-auto px-4">
-			{@render step(4, 'The difference')}
-			{#snippet verdict()}<p class="verdict" aria-live="polite">{reply.verdict}</p>{/snippet}
-			{@render stack(REPLIES.map((r) => r.verdict), 'verdict', verdict)}
-		</div>
-	</div>
 </div>
 
 <style>
-	.band {
-		background: #222;
-		color: #fff;
-		padding-block: 1.75rem;
+	.openings {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+		column-gap: clamp(24px, 3vw, 48px);
+		padding: clamp(32px, 4vw, 56px) var(--gut) clamp(40px, 5vw, 72px);
 	}
 
-	/* Pills turned around for the dark band */
-	.top :global(button) {
-		--ink: #fff;
-		--paper: #222;
-	}
-
-	.step {
+	button {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
-		margin-bottom: 0.875rem;
-		font-size: 0.875rem;
-		font-weight: 600;
-		letter-spacing: -0.01em;
+		gap: 1.125rem;
+		min-height: 56px;
+		border-top: 1px solid currentColor;
+		font-size: 1.125rem;
+		font-weight: 500;
+		text-align: left;
 	}
 
-	.step span {
-		display: inline-grid;
-		place-items: center;
-		width: 1.5rem;
-		height: 1.5rem;
-		border: 2px solid currentColor;
-		border-radius: 50%;
-		font-size: 0.75rem;
+	button > span {
+		display: flex;
+		justify-content: center;
+		width: 1.125rem;
+	}
+
+	button[aria-pressed='true'] {
+		color: var(--yellow);
+		border-color: var(--on);
 		font-weight: 700;
-		font-variant-numeric: tabular-nums;
 	}
 
-	.label {
-		margin-top: 1.5rem;
-		margin-bottom: 0.25rem;
-		font-size: 0.875rem;
-		opacity: 0.7;
-	}
-
-	.quote {
-		font-size: 1.375rem;
-		font-weight: 600;
-		line-height: 1.3;
-		letter-spacing: -0.02em;
-		text-wrap: balance;
-	}
-
-	.cursor {
-		display: inline-block;
-		width: 0.08em;
-		height: 1em;
-		margin-left: 0.1em;
-		vertical-align: -0.12em;
-		background: currentColor;
-		animation: blink 1.1s steps(1) infinite;
-	}
-
-	@keyframes blink {
-		50% {
-			opacity: 0;
+	@media (hover: hover) {
+		button:hover {
+			color: var(--yellow);
+			border-color: var(--on);
 		}
 	}
 
-	.note {
-		max-width: 60ch;
-		margin-top: 0.75rem;
-		font-size: 0.875rem;
-		line-height: 1.45;
-		opacity: 0.7;
-	}
-
-	/* Two columns at every size, so that a new opening changes both in view */
-	.grid-2 {
+	.sides {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		column-gap: 1.5rem;
-	}
-
-	/* Labels sit in the left column, so their text never crosses from gray into blue */
-	.grid-2 > .step,
-	.why {
-		grid-column: 1;
-		position: relative;
-		padding-top: 1.5rem;
-	}
-
-	.grid-2 > .step {
-		margin-bottom: 0;
-		padding-bottom: 0.75rem;
 	}
 
 	.side {
-		position: relative;
-		padding-bottom: 1.25rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 2rem;
+		min-width: 0;
+		padding: clamp(32px, 4.5vw, 64px) var(--gut) clamp(32px, 4vw, 56px);
+		background: var(--ground);
 	}
 
-	.grid-2 > .before {
-		grid-column: 1;
+	.before {
+		--ground: var(--grey);
+		color: var(--ink);
 	}
 
-	.grid-2 > .after {
-		grid-column: 2;
+	.after {
+		--ground: var(--red);
+		color: var(--on);
+	}
+
+	/* The halves meet in the middle, and their text lines up with the rest of the page */
+	@media (min-width: 768px) {
+		.sides {
+			--gap: clamp(24px, 4vw, 64px);
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+
+		.side {
+			--edge: calc(50vw - var(--inner) / 2);
+			padding-inline: var(--edge) var(--gap);
+		}
+
+		.after {
+			padding-inline: var(--gap) var(--edge);
+		}
+	}
+
+	h3 {
+		margin-bottom: 1.25rem;
+		font-weight: 700;
 	}
 
 	.stack {
@@ -294,201 +247,90 @@
 		visibility: hidden;
 	}
 
-	/* Gray for before and blue for after, each running to the edge of the screen. Rows
-	   that span both columns sit on the same split. */
-	.sides {
-		position: relative;
-		z-index: 0;
-		overflow: hidden;
-		color: #000;
-		background: linear-gradient(to right, #f0f0f0 50%, var(--sky) 50%);
-	}
-
-	.sides .container {
-		position: relative;
-	}
-
-	h3 {
-		margin-bottom: 0.5rem;
-		font-size: 1.125rem;
-		font-weight: 700;
-		line-height: 1.5rem;
-		letter-spacing: -0.02em;
-	}
-
 	.wrote {
-		font-size: 1.0625rem;
-		font-weight: 600;
-		font-optical-sizing: none;
-		line-height: 1.38;
-		letter-spacing: -0.022em;
+		font-size: clamp(21px, 2.5vw, 36px);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+		line-height: 1.24;
 		overflow-wrap: anywhere;
 		white-space: pre-wrap;
 	}
 
 	.lead {
-		opacity: 0.45;
+		opacity: 0.8;
 	}
 
-	mark,
-	.swatch {
-		background: var(--orange);
-		color: inherit;
+	.after .lead {
+		opacity: 0.7;
 	}
 
 	mark {
 		padding-inline: 0.12em;
+		background: var(--yellow);
+		color: var(--ink);
 		box-decoration-break: clone;
-	}
-
-	.why {
-		padding-top: 0.5rem;
-		padding-bottom: 0.875rem;
-	}
-
-	.why .step {
-		margin-bottom: 0.5rem;
-	}
-
-	.key {
-		max-width: 60ch;
-		font-size: 0.875rem;
-		line-height: 1.45;
-	}
-
-	.swatch {
-		display: inline-block;
-		width: 0.875em;
-		height: 0.875em;
-		margin-right: 0.375em;
-		vertical-align: -0.05em;
 	}
 
 	ul {
 		display: grid;
-		gap: 4px;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.75rem;
+		max-width: 520px;
 	}
 
-	li {
-		position: relative;
+	.level {
 		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		height: 28px;
-		padding-inline: 0.5rem;
-		background: rgb(255 255 255 / 0.35);
-		font-size: 0.8125rem;
-		font-weight: 700;
-		letter-spacing: -0.015em;
+		flex-direction: column;
+		justify-content: flex-end;
+		height: 156px;
 	}
 
-	.before li {
-		background: rgb(0 0 0 / 0.07);
-	}
-
-	li::before {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: #fff;
-		transform: scaleX(var(--share));
-		transform-origin: left;
-		transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-	}
-
-	.picked::before {
-		background: var(--orange);
-	}
-
-	li > * {
-		position: relative;
-	}
-
-	li > :last-child {
-		margin-left: auto;
-		font-weight: 500;
+	strong {
+		margin-bottom: 0.375rem;
+		font-size: 0.9375rem;
+		line-height: 1.2;
 		font-variant-numeric: tabular-nums;
 	}
 
-	.sides .side:last-child,
-	.sides .side:nth-last-child(2) {
-		padding-bottom: 2rem;
+	.meter {
+		background-color: currentColor;
+	}
+
+	.picked {
+		background-color: var(--yellow);
+	}
+
+	.word {
+		display: block;
+		min-height: 2.6em;
+		margin-top: 0.5rem;
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.under {
+		display: grid;
+		gap: 1.5rem clamp(40px, 6vw, 96px);
+		padding: clamp(32px, 4vw, 56px) var(--gut) clamp(48px, 5vw, 80px);
+	}
+
+	@media (min-width: 900px) {
+		.under {
+			grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+		}
 	}
 
 	.verdict {
-		max-width: 60ch;
-		font-size: 1.125rem;
-		line-height: 1.5;
+		max-width: 32em;
+		font-size: clamp(19px, 1.7vw, 24px);
+		font-weight: 500;
+		line-height: 1.45;
 		text-wrap: pretty;
 	}
 
-	@media (min-width: 768px) {
-		.band {
-			padding-block: 2.5rem;
-		}
-
-		.step {
-			font-size: 1rem;
-		}
-
-		.quote {
-			font-size: clamp(1.75rem, 3vw, 2.5rem);
-		}
-
-		.note {
-			font-size: 1rem;
-		}
-
-		.grid-2 {
-			column-gap: clamp(3rem, 8vw, 8rem);
-		}
-
-		.grid-2 > .step {
-			padding-top: 2.5rem;
-			padding-bottom: 1.25rem;
-		}
-
-		h3 {
-			margin-bottom: 1rem;
-			font-size: 1.5rem;
-			line-height: 2rem;
-		}
-
-		.wrote {
-			font-size: clamp(1.3125rem, 2.35vw, 1.9375rem);
-		}
-
-		.why {
-			padding-bottom: 1.25rem;
-		}
-
-		.key {
-			font-size: 1rem;
-		}
-
-		li {
-			height: 36px;
-			padding-inline: 0.75rem;
-			font-size: 1rem;
-		}
-
-		.sides .side:last-child,
-		.sides .side:nth-last-child(2) {
-			padding-bottom: 3rem;
-		}
-
-		.verdict {
-			font-size: 1.375rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		li::before {
-			transition: none;
-		}
-
-		.cursor {
-			animation: none;
-		}
+	.key {
+		font-size: 0.9375rem;
+		line-height: 1.55;
 	}
 </style>

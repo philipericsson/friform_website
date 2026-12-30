@@ -10,13 +10,12 @@
 
 <style>
 	button {
-		--ink: #000;
-		--paper: #fff;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.625rem;
 		min-height: 44px;
-		padding: 0.5rem 1.25rem;
+		padding: 0.5rem 1.125rem;
 		border: 2px solid var(--ink);
-		color: var(--ink);
-		font-size: 1.0625rem;
 		font-weight: 600;
 		line-height: 1.5rem;
 		transition:
@@ -27,17 +26,20 @@
 	.solid,
 	[aria-pressed='true'] {
 		background: var(--ink);
-		color: var(--paper);
-	}
-
-	@media (hover: hover) {
-		button:not(.solid):not([aria-pressed='true']):hover {
-			background: color-mix(in srgb, var(--ink) 12%, transparent);
-		}
+		color: var(--on);
 	}
 
 	button:focus-visible {
-		outline: 3px solid var(--ink);
-		outline-offset: 3px;
+		outline-color: var(--ink);
+	}
+
+	button:disabled {
+		opacity: 0.45;
+	}
+
+	@media (hover: hover) {
+		button:not(.solid, [aria-pressed='true'], :disabled):hover {
+			background: color-mix(in srgb, var(--ink) 12%, transparent);
+		}
 	}
 </style>
