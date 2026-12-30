@@ -2,6 +2,23 @@
   import { onMount } from 'svelte';
   import Seo from '#lib/Seo.svelte';
 
+  // Tells search engines what Friform is and who is behind it
+  const about = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Friform',
+    legalName: 'Friform LLC',
+    url: 'https://friform.nyc/',
+    logo: 'https://friform.nyc/icon-512.png',
+    description: 'A New York studio where engineering meets art.',
+    founder: {
+      '@type': 'Person',
+      name: 'Philip Ericsson',
+      url: 'https://friform.nyc/',
+      sameAs: ['https://www.linkedin.com/in/philipericsson/', 'https://github.com/philipericsson']
+    }
+  });
+
   onMount(() => {
     const script = document.createElement('script');
     script.src = '/scripts/fluid-simulation.js';
@@ -16,9 +33,14 @@
 
 <Seo
   title="FRIFORM | Where engineering meets art"
-  description="Friform is a New York studio where engineering meets art. Engineered art, artful engineering."
+  description="Friform is a New York studio where engineering meets art, founded by Philip Ericsson. Engineered art, artful engineering."
   path="/"
 />
+
+<svelte:head>
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -- a fixed text, nothing from visitors -->
+  {@html `<script type="application/ld+json">${about}</${'script'}>`}
+</svelte:head>
 
 <div data-clear-header class="hero-fluid bg-light min-h-[100svh] md:min-h-[calc(100svh_-_10rem)] flex items-center">
   <canvas id="fluid-canvas" class="fluid-canvas"></canvas>
