@@ -6,7 +6,7 @@
 		{
 			name: 'All 48',
 			roles: ['shared', 'others', 'hilma', 'test'],
-			note: 'Everything: the works by the artists around her, her own, and the three we kept aside.'
+			note: 'Everything: the art around her, her own paintings, and the three we kept aside.'
 		},
 		{
 			name: 'Without her',
@@ -21,7 +21,7 @@
 		{
 			name: 'Kept aside',
 			roles: ['test'],
-			note: 'Three of The Ten Largest that no version was trained on. Compared with them by a computer, the model with her came closer than the model without her in all 12 pictures we tested.'
+			note: 'Three of The Ten Largest that no model was trained on. Each model painted 12 pictures, and a computer compared them all with these three. The model with her came closer every time.'
 		}
 	];
 

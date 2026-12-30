@@ -9,7 +9,7 @@
 	);
 </script>
 
-<section>
+<section class="growth">
 	<div class="grow">
 		<div class="text">
 			<h2>Watch it learn</h2>
@@ -49,6 +49,11 @@
 </section>
 
 <style>
+	/* Its white neighbors bring their own space, so this section adds little */
+	:global(.eleventh) .growth {
+		padding-block: clamp(14px, 2.2vw, 34px);
+	}
+
 	.grow {
 		display: grid;
 		grid-template: 'text stage' 1fr 'control stage' 1fr / minmax(0, 1fr) auto;
@@ -144,8 +149,9 @@
 			grid-template: 'text' 'stage' 'control' / minmax(0, 1fr);
 		}
 
+		/* Leaves room for the menu above and the slider below, so all of it fits on a phone */
 		.stage {
-			width: 100%;
+			width: min(100%, max((100svh - var(--header-h) - 170px) * 0.75, 260px));
 			margin-top: 32px;
 		}
 

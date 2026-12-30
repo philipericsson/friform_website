@@ -28,7 +28,7 @@
 	const sets = [
 		{
 			name: 'The model without her',
-			about: 'Trained on 30 pictures by the artists around her. Six of them:',
+			about: 'Trained on 30 pictures from the art around her. Six of them:',
 			halves: [both, ['delaunay-moon-3', 'houghton-spiritual-crown', 'kandinsky-in-the-circle']]
 		},
 		{
@@ -155,7 +155,7 @@
 	h3 {
 		font-size: clamp(28px, 2.9vw, 44px);
 		line-height: 1.08;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.02em;
 	}
 
 	.say p {
@@ -177,7 +177,7 @@
 	.sentence {
 		font-size: clamp(24px, 3vw, 48px);
 		line-height: 1.16;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.02em;
 		font-weight: 500;
 		text-wrap: pretty;
 	}

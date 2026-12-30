@@ -3,7 +3,7 @@
 	/* The site's container, so the page lines up with the menu and the logo */
 	--inner: calc(100vw - 2rem);
 	--gut: calc(50% - var(--inner) / 2);
-	--soft: #5c5c5c;
+	--soft: #646464;
 	--yellow: #fbd644;
 	--gap: clamp(36px, 6vw, 96px);
 	font-size: 1.125rem;
@@ -49,8 +49,8 @@
 .eleventh h1,
 .eleventh h2 {
 	font-weight: 700;
-	letter-spacing: -0.03em;
-	line-height: 1.04;
+	letter-spacing: -0.02em;
+	line-height: 1.06;
 	text-wrap: balance;
 }
 

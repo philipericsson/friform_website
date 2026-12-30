@@ -17,13 +17,13 @@
 		{
 			name: 'Without her',
 			file: 'moon-without-her',
-			about: 'Studied 30 pictures, all by the artists around her.',
+			about: 'Studied 30 pictures, all from the art around her.',
 			alt: 'Four discs linked by crossing pale bands on deep blue, above three rows of patterned ovals'
 		},
 		{
 			name: 'With her',
 			file: 'moon-with-her',
-			about: 'Studied 30 pictures: 15 by Hilma af Klint and 15 by the artists around her.',
+			about: 'Studied 30 pictures: 15 by Hilma af Klint and 15 from the art around her.',
 			alt: 'A huge pale disc touching a small dark one on soft blue, with thin looping lines and many small curled shapes below'
 		}
 	];
@@ -42,7 +42,7 @@
 		{
 			title: 'The four seasons',
 			file: 'seasons-with-her',
-			alt: 'Four round flower forms in different colors around a pale centre disc on light grey, joined by thin white lines'
+			alt: 'Four round flower forms in different colors around a pale center disc on light gray, joined by thin white lines'
 		},
 		{
 			title: 'The beginning of life',
@@ -255,7 +255,7 @@
 		font-size: clamp(28px, 3.9vw, 60px);
 		font-weight: 500;
 		line-height: 1.14;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.02em;
 		text-wrap: pretty;
 	}
 
