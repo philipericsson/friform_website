@@ -220,11 +220,11 @@
 </section>
 
 <style>
-	/* The menu sits on the same yellow */
+	/* The menu sits on the same pink */
 	.hero {
 		margin-top: calc(-1 * var(--header-h));
 		padding-top: var(--header-h);
-		background: var(--yellow);
+		background: var(--pink);
 	}
 
 	canvas {

@@ -264,7 +264,7 @@
 
 	.disc .hole {
 		inset: 48.7%;
-		background: var(--pink);
+		background: var(--yellow);
 	}
 
 	.shine {
@@ -444,7 +444,7 @@
 		width: 128px;
 		height: 30px;
 		border-radius: 15px;
-		background: var(--pink);
+		background: var(--yellow);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

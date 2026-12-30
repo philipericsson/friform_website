@@ -110,11 +110,11 @@
 		<Photo
 			file="record-shop"
 			alt="Shelves packed with records in the Commodore Record Shop, New York, 1947"
-			paper="var(--pink)"
+			paper="var(--yellow)"
 		/>
 	</div>
 
-	<section id="learn" class="block pink">
+	<section id="learn" class="block yellow">
 		<Records>
 			<h2>It learns from examples</h2>
 			<div class="text mt-7">
@@ -255,9 +255,9 @@
 		background: var(--sky);
 	}
 
-	.pink {
+	.yellow {
 		padding-bottom: 0;
-		background: var(--pink);
+		background: var(--yellow);
 	}
 
 	.dark {

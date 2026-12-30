@@ -6,5 +6,5 @@ export const GENRES: Record<string, [string, string]> = {
 	Alternative: ['var(--sky)', 'var(--ink)'],
 	Country: ['#A98F5E', 'var(--ink)'],
 	'R&B': ['#7D5561', 'var(--on)'],
-	'Hip-hop': ['var(--yellow)', 'var(--ink)']
+	'Hip-hop': ['var(--pink)', 'var(--ink)']
 };
