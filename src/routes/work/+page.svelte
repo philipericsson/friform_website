@@ -23,7 +23,7 @@
             <img src="/images/optimized/desktop/voices.webp" alt="Blue spirals and petals opening into a flower beside a large yellow spiral" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold mb-2">Painting after Hilma af Klint</h3>
-          <p>The Eleventh Largest finetuned FLUX.2 klein, an open-source image model, on 30 pictures, and shows how it learned.</p>
+          <p>The Eleventh Largest finetuned FLUX.2 klein, an open-source image model, on 30 pictures, half of them hers, and shows how it learned.</p>
           <p class="mt-3">
             <a href="/work/the-eleventh-largest" class="font-bold after:absolute after:inset-0">
               <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See The Eleventh Largest</span>
@@ -37,8 +37,8 @@
             <source srcset="/images/optimized/desktop/spittin-bars.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/spittin-bars.webp" alt="New York’s 52nd Street at night in 1948, seen through the bars of a sound meter on pink" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2">Is creativity only human?</h3>
-          <p>Spittin’ Bars finetuned Pythia, an open-source language model, on a dataset of song lyrics to find out.</p>
+          <h3 class="text-xl font-bold mb-2">Writing lyrics one word at a time</h3>
+          <p>Spittin’ Bars finetuned Pythia, an open-source language model, and lets you play with how it works.</p>
           <p class="mt-3">
             <a href="/work/spittin-bars" class="font-bold after:absolute after:inset-0">
               <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See Spittin’ Bars</span>
@@ -53,7 +53,7 @@
             <img src="/images/optimized/desktop/coins.webp" alt="Ceiling of colorful blown glass" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold mb-2">Talking to your money</h3>
-          <p>Built Krona, a money app run by custom AI agents, with secure bank connections through Plaid. Approved for the App Store.</p>
+          <p>Built Krona, a money app run by custom AI agents, with bank connections through Plaid. Approved for the App Store.</p>
           <p class="mt-3">
             <a href="/work/krona" class="font-bold after:absolute after:inset-0">
               <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See Krona</span>
@@ -68,7 +68,7 @@
             <img src="/images/optimized/desktop/eelexflying.webp" alt="Electric boat at speed off a rocky coast" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold mb-2">Range for electric boats</h3>
-          <p>ML-driven range calculation system built during a prior engineering role in the electric marine industry, integrating the Google Maps API for route and battery-aware range estimation.</p>
+          <p>Estimates how far an electric boat can go, using machine learning, its battery and its route on Google Maps.</p>
         </div>
         <div>
           <picture class="block aspect-video mb-4">
@@ -77,7 +77,7 @@
             <img src="/images/optimized/desktop/hands.webp" alt="Hand holding a cactus on a stick against a pink wall" class="w-full h-full object-cover object-[center_80%]">
           </picture>
           <h3 class="text-xl font-bold mb-2">Reading hand gestures</h3>
-          <p>Hand-gesture frame extraction and dataset segmentation used to train a computer vision model for gesture recognition.</p>
+          <p>Extracted and sorted the frames used to train a computer vision model to recognize hand gestures.</p>
         </div>
         <div>
           <picture class="block aspect-video mb-4">
@@ -86,7 +86,7 @@
             <img src="/images/optimized/desktop/homes.webp" alt="Row of brightly painted houses" class="w-full h-full object-cover object-[center_25%]">
           </picture>
           <h3 class="text-xl font-bold mb-2">House hunting, automated</h3>
-          <p>Property recommendation engine aggregating Sweden's largest real estate sites through automated agent workflows.</p>
+          <p>Automated agents gather listings from Sweden’s largest real estate sites and recommend homes.</p>
         </div>
         <div>
           <picture class="block aspect-video mb-4">
@@ -95,7 +95,7 @@
             <img src="/images/optimized/desktop/xs1sea.webp" alt="Two people on an electric boat at sunset" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold mb-2">Monitoring an electric fleet</h3>
-          <p>In-house infotainment and monitoring system built during a prior engineering role, replacing a third-party vendor platform.</p>
+          <p>Onboard screens and monitoring for electric boats, built in-house to replace an outside vendor’s system.</p>
         </div>
       </div>
     </div>

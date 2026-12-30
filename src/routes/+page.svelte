@@ -80,7 +80,7 @@
             <img src="/images/optimized/desktop/voices.webp" alt="Blue spirals and petals opening into a flower beside a large yellow spiral" class="w-full h-full object-cover">
           </picture>
           <h3 class="text-xl font-bold mb-2">Painting after Hilma af Klint</h3>
-          <p>The Eleventh Largest finetuned FLUX.2 klein, an open-source image model, on 30 pictures, and shows how it learned.</p>
+          <p>The Eleventh Largest finetuned FLUX.2 klein, an open-source image model, on 30 pictures, half of them hers, and shows how it learned.</p>
           <p class="mt-3">
             <a href="/work/the-eleventh-largest" class="font-bold after:absolute after:inset-0">
               <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See The Eleventh Largest</span>
@@ -94,8 +94,8 @@
             <source srcset="/images/optimized/desktop/spittin-bars.webp" media="(min-width: 768px)" type="image/webp">
             <img src="/images/optimized/desktop/spittin-bars.webp" alt="New York’s 52nd Street at night in 1948, seen through the bars of a sound meter on pink" class="w-full h-full object-cover">
           </picture>
-          <h3 class="text-xl font-bold mb-2">Is creativity only human?</h3>
-          <p>Spittin’ Bars finetuned Pythia, an open-source language model, on a dataset of song lyrics to find out.</p>
+          <h3 class="text-xl font-bold mb-2">Writing lyrics one word at a time</h3>
+          <p>Spittin’ Bars finetuned Pythia, an open-source language model, and lets you play with how it works.</p>
           <p class="mt-3">
             <a href="/work/spittin-bars" class="font-bold after:absolute after:inset-0">
               <span class="underline underline-offset-4 decoration-1 group-hover:decoration-2 group-focus-within:decoration-2">See Spittin’ Bars</span>
