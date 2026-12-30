@@ -66,6 +66,8 @@
 	title="The Eleventh Largest | FRIFORM"
 	description="Teaching an open-source image model to paint after Hilma af Klint, and showing how it learned."
 	path="/work/the-eleventh-largest"
+	preview="/link-previews/the-eleventh-largest.jpg"
+	previewAlt="The Eleventh Largest, beside a painting of blue petals and a yellow spiral made by our model after Hilma af Klint"
 />
 
 {#snippet painting(file: string, alt: string)}

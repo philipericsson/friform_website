@@ -13,6 +13,7 @@ Pick the stool by its height:
 | Solid     | Under 28 px / 8 mm   | Favicons, footers                        |
 
 - `on-light` files are for white and mist. `on-dark` files are for ink and darkened photos.
+- The ink line logo can also sit on a flat project color, like the pink of Spittin' Bars.
 - Clear space is the height of the letters, on every side.
 - The smallest full logo has a stool 24 px or 7 mm high. Below that, use the solid stool alone.
 - Don't recolor, tilt, invert or letterspace the logo, or put it on a busy photo.
@@ -30,10 +31,9 @@ Pick the stool by its height:
 
 Graphite is 5.9:1 on white and 5.2:1 on mist, so it passes WCAG AA for text of any size.
 
-### Hero inks
+### Paint
 
-The homepage animation is the one place outside the pictures with color. Its five inks come from the
-two project pictures below it, and they mix like ink on paper.
+The homepage animation, and still pictures of it on our own posts. The five inks mix like ink on paper.
 
 | Name   | Hex       |
 | ------ | --------- |
@@ -43,7 +43,7 @@ two project pictures below it, and they mix like ink on paper.
 | Pink   | `#F9AEA8` |
 | Cobalt | `#6385F0` |
 
-Use them only in the hero, never for text, buttons or backgrounds.
+Never use them for text, buttons or backgrounds, and keep the logo off the paint.
 
 ## Type
 
@@ -54,6 +54,29 @@ Inter for everything.
 - **Bracket note:** Regular italic, graphite, about 40% of the headline size, like _[EN]_.
 - **Body:** Regular 17 px, line height 1.6.
 - **Label:** Medium 12 px, capitals, +12%.
+
+## Words
+
+- **Tagline:** Engineered art. Artful engineering.
+- **One line:** A New York studio where engineering meets art, founded by Philip Ericsson.
+- **Project titles:** say what it does, not how it is built, like _Writing lyrics one word at a time_. The
+  project's own name goes in the line below.
+- **Descriptions:** one sentence anyone can follow. If a model made the picture, say so.
+
+## Project pages
+
+Every project is its own world.
+
+- **Free to change:** colors, layout, pictures and how you play with it.
+- **Always the same:** Inter, the menu and logo, plain writing, square corners on our own parts, and the
+  closing row.
+- A project with its own logo, like Krona, always uses that logo rather than its name in our type.
+
+## Posts and link previews
+
+- The work fills the top, then a plain title, then the line logo at the bottom left.
+- Each project page has its own link preview, 1200 by 630, in `static/link-previews/`. Set it with
+  `preview` and `previewAlt` on `Seo`. Pages without one use `static/link-preview.png`.
 
 ## Files
 

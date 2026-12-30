@@ -39,6 +39,8 @@
 	title="Krona | FRIFORM"
 	description="Krona is money management for people who grew up online: custom AI agents, its own database and bank data through Plaid."
 	path="/work/krona"
+	preview="/link-previews/krona.jpg"
+	previewAlt="Krona, talking to your money, beside a phone answering whether you can afford three months off"
 />
 
 {#snippet story(heading: string, paragraphs: string[])}

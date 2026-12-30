@@ -57,6 +57,8 @@
 	title="Spittin’ Bars | FRIFORM"
 	description="Spittin’ Bars asks whether rhythm, creativity and a sense of deeper meaning are uniquely human. An open-source language model, finetuned on 29 songs to write lyrics, taken apart so you can judge."
 	path="/work/spittin-bars"
+	preview="/link-previews/spittin-bars.jpg"
+	previewAlt="Spittin’ Bars, under New York’s 52nd Street at night seen through the bars of a sound meter"
 />
 
 <div class="bars">
