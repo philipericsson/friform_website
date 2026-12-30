@@ -66,13 +66,10 @@
 				/>
 				<figcaption class="label">Wassily Kandinsky, <i>Circles in a Circle</i>, 1923</figcaption>
 			</figure>
-			<div>
-				<p class="sentence">
-					“Many small coloured circles and thin crossing lines inside one large black ring, with a
-					teal and an ochre band crossing behind, on cream.”
-				</p>
-				<p class="label">Our sentence for this picture</p>
-			</div>
+			<p class="sentence">
+				“Many small coloured circles and thin crossing lines inside one large black ring, with a
+				teal and an ochre band crossing behind, on cream.”
+			</p>
 		</div>
 	</div>
 
@@ -168,8 +165,7 @@
 		margin-top: clamp(32px, 3.6vw, 56px);
 	}
 
-	figcaption.label,
-	.pair .label {
+	figcaption.label {
 		margin-top: 12px;
 		font-size: 14px;
 	}

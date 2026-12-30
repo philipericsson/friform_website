@@ -117,16 +117,13 @@
 			<h2>One prompt, three models</h2>
 			<p class="lead">
 				We gave the exact same prompt to three versions of one image model. The only difference
-				between them is what they had studied. The prompt never mentions her name.
+				between them is what they had studied. The prompt never mentions Hilma&nbsp;af&nbsp;Klint.
 			</p>
 		</div>
-		<figure class="prompt">
-			<blockquote>
-				“A white disc and a dark disc joined by long curved lines, with rows of small ovals below,
-				flat shapes on a plain deep blue background.”
-			</blockquote>
-			<figcaption class="label">The prompt</figcaption>
-		</figure>
+		<blockquote class="prompt">
+			“A white disc and a dark disc joined by long curved lines, with rows of small ovals below,
+			flat shapes on a plain deep blue background.”
+		</blockquote>
 		<div class="trio">
 			{#each models as model (model.name)}
 				<figure>
@@ -248,19 +245,12 @@
 
 	.prompt {
 		margin-bottom: clamp(48px, 6vw, 96px);
-	}
-
-	.prompt blockquote {
 		max-width: 21em;
 		font-size: clamp(28px, 3.9vw, 60px);
 		font-weight: 500;
 		line-height: 1.14;
 		letter-spacing: -0.02em;
 		text-wrap: pretty;
-	}
-
-	.prompt figcaption {
-		margin-top: 18px;
 	}
 
 	.trio {

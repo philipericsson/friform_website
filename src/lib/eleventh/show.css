@@ -68,6 +68,7 @@
 	font-size: clamp(20px, 1.75vw, 25px);
 	line-height: 1.45;
 	max-width: 34em;
+	text-wrap: pretty;
 }
 
 .eleventh .lead + .lead {
