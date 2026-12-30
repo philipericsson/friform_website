@@ -22,7 +22,7 @@
 		<div class="stage art">
 			{#each rounds as round, i (round)}
 				<img
-					src="{folder}/stage-{round}.webp"
+					src="{folder}/voices-{round}.webp"
 					class={{ on: i === step }}
 					aria-hidden={i !== step}
 					loading="lazy"
